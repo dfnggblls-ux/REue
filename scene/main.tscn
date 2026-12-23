@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bb2les2yvudxo"]
+
+[ext_resource type="PackedScene" uid="uid://vm30xv1h74cv" path="res://scene/player.tscn" id="1_itxqv"]
+[ext_resource type="PackedScene" uid="uid://0dobki1gsmqw" path="res://scene/training_dummy.tscn" id="2_v0l8b"]
+[ext_resource type="PackedScene" uid="uid://cf44ws8xgirtp" path="res://scene/damage_tester.tscn" id="3_wp4xf"]
+[ext_resource type="PackedScene" uid="uid://duimixmtx4ya4" path="res://scene/toy_airplane.tscn" id="4_brvut"]
+
+[node name="main" type="Node2D" unique_id=1321976425]
+
+[node name="Player" parent="." unique_id=692983747 instance=ExtResource("1_itxqv")]
+position = Vector2(477, 284)
+
+[node name="TrainingDummy" parent="." unique_id=634809555 instance=ExtResource("2_v0l8b")]
+position = Vector2(693, 372)
+
+[node name="DamageTester" parent="." unique_id=1838699614 instance=ExtResource("3_wp4xf")]
+position = Vector2(258, 302)
+
+[node name="ToyAirPlane" parent="." unique_id=261848977 instance=ExtResource("4_brvut")]
+position = Vector2(251, 189)

@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cf44ws8xgirtp"]
+
+[ext_resource type="Script" uid="uid://bfdx4bcu87wx1" path="res://scripts/damage_tester.gd" id="1_l2wgx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4kxuq"]
+size = Vector2(100, 100)
+
+[node name="DamageTester" type="Area2D" unique_id=1838699614]
+collision_layer = 0
+collision_mask = 8
+script = ExtResource("1_l2wgx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1109118721]
+shape = SubResource("RectangleShape2D_4kxuq")

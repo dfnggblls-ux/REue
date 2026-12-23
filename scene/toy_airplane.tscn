@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://duimixmtx4ya4"]
+
+[ext_resource type="Script" uid="uid://ck0hrt03vs3l" path="res://scripts/enemy_base.gd" id="1_j85my"]
+[ext_resource type="Script" uid="uid://dckjhm7yry0qw" path="res://scripts/enemy_hurtbox.gd" id="2_om0f2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4kxuq"]
+size = Vector2(36, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mti6b"]
+size = Vector2(56, 40)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_62yky"]
+radius = 220.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4kxuq"]
+radius = 34.0
+
+[node name="ToyAirPlane" type="CharacterBody2D" unique_id=261848977]
+collision_layer = 16
+motion_mode = 1
+script = ExtResource("1_j85my")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1334111648]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1086491055]
+shape = SubResource("RectangleShape2D_4kxuq")
+
+[node name="EnemyHurtbox" type="Area2D" parent="." unique_id=1510047864]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("2_om0f2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyHurtbox" unique_id=749911462]
+shape = SubResource("RectangleShape2D_mti6b")
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=1566586473]
+collision_layer = 0
+collision_mask = 8
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=473674043]
+shape = SubResource("CircleShape2D_62yky")
+
+[node name="EnemyAttackHitbox" type="Area2D" parent="." unique_id=1949879582]
+collision_layer = 0
+collision_mask = 8
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyAttackHitbox" unique_id=454177697]
+shape = SubResource("CircleShape2D_4kxuq")

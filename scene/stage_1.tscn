@@ -1,0 +1,173 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/stage_1.gd" id="1_stage1"]
+[ext_resource type="PackedScene" uid="uid://vm30xv1h74cv" path="res://scene/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" uid="uid://duimixmtx4ya4" path="res://scene/toy_airplane.tscn" id="3_airplane"]
+[ext_resource type="PackedScene" path="res://scene/isolated_child_npc.tscn" id="4_child_npc"]
+[ext_resource type="PackedScene" path="res://scene/stage_portal.tscn" id="5_portal"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_h"]
+size = Vector2(2128, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_v"]
+size = Vector2(64, 768)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_entry_divider"]
+size = Vector2(32, 200)
+
+[node name="Stage1" type="Node2D"]
+script = ExtResource("1_stage1")
+
+[node name="Background" type="ColorRect" parent="."]
+offset_left = -320.0
+offset_top = -240.0
+offset_right = 2480.0
+offset_bottom = 1120.0
+mouse_filter = 2
+color = Color(0.0509804, 0.054902, 0.0705882, 1)
+
+[node name="FloorPlaceholder" type="Node2D" parent="."]
+
+[node name="EntryFloor" type="ColorRect" parent="FloorPlaceholder"]
+offset_left = 80.0
+offset_top = 120.0
+offset_right = 520.0
+offset_bottom = 760.0
+mouse_filter = 2
+color = Color(0.109804, 0.113725, 0.141176, 1)
+
+[node name="MainYardFloor" type="ColorRect" parent="FloorPlaceholder"]
+offset_left = 520.0
+offset_top = 120.0
+offset_right = 2080.0
+offset_bottom = 760.0
+mouse_filter = 2
+color = Color(0.0901961, 0.0980392, 0.12549, 1)
+
+[node name="QuietCornerFloor" type="ColorRect" parent="FloorPlaceholder"]
+offset_left = 1140.0
+offset_top = 128.0
+offset_right = 1380.0
+offset_bottom = 260.0
+mouse_filter = 2
+color = Color(0.121569, 0.133333, 0.168627, 1)
+
+[node name="ExitFloorHint" type="ColorRect" parent="FloorPlaceholder"]
+offset_left = 1920.0
+offset_top = 340.0
+offset_right = 2072.0
+offset_bottom = 540.0
+mouse_filter = 2
+color = Color(0.141176, 0.156863, 0.203922, 1)
+
+[node name="Walls" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="WallTop" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1080, 88)
+shape = SubResource("RectangleShape2D_wall_h")
+
+[node name="WallBottom" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1080, 792)
+shape = SubResource("RectangleShape2D_wall_h")
+
+[node name="WallLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(48, 440)
+shape = SubResource("RectangleShape2D_wall_v")
+
+[node name="WallRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(2112, 440)
+shape = SubResource("RectangleShape2D_wall_v")
+
+[node name="WallEntryTop" type="CollisionShape2D" parent="Walls"]
+position = Vector2(536, 220)
+shape = SubResource("RectangleShape2D_entry_divider")
+
+[node name="WallEntryBottom" type="CollisionShape2D" parent="Walls"]
+position = Vector2(536, 660)
+shape = SubResource("RectangleShape2D_entry_divider")
+
+[node name="WallVisuals" type="Node2D" parent="Walls"]
+
+[node name="TopVisual" type="ColorRect" parent="Walls/WallVisuals"]
+offset_left = 16.0
+offset_top = 56.0
+offset_right = 2144.0
+offset_bottom = 120.0
+mouse_filter = 2
+color = Color(0.172549, 0.180392, 0.219608, 1)
+
+[node name="BottomVisual" type="ColorRect" parent="Walls/WallVisuals"]
+offset_left = 16.0
+offset_top = 760.0
+offset_right = 2144.0
+offset_bottom = 824.0
+mouse_filter = 2
+color = Color(0.172549, 0.180392, 0.219608, 1)
+
+[node name="LeftVisual" type="ColorRect" parent="Walls/WallVisuals"]
+offset_left = 16.0
+offset_top = 56.0
+offset_right = 80.0
+offset_bottom = 824.0
+mouse_filter = 2
+color = Color(0.172549, 0.180392, 0.219608, 1)
+
+[node name="RightVisual" type="ColorRect" parent="Walls/WallVisuals"]
+offset_left = 2080.0
+offset_top = 56.0
+offset_right = 2144.0
+offset_bottom = 824.0
+mouse_filter = 2
+color = Color(0.172549, 0.180392, 0.219608, 1)
+
+[node name="EntryTopVisual" type="ColorRect" parent="Walls/WallVisuals"]
+offset_left = 520.0
+offset_top = 120.0
+offset_right = 552.0
+offset_bottom = 320.0
+mouse_filter = 2
+color = Color(0.207843, 0.219608, 0.266667, 1)
+
+[node name="EntryBottomVisual" type="ColorRect" parent="Walls/WallVisuals"]
+offset_left = 520.0
+offset_top = 560.0
+offset_right = 552.0
+offset_bottom = 760.0
+mouse_filter = 2
+color = Color(0.207843, 0.219608, 0.266667, 1)
+
+[node name="Markers" type="Node2D" parent="."]
+
+[node name="PlayerSpawn" type="Marker2D" parent="Markers"]
+position = Vector2(260, 410)
+
+[node name="ChildNPCSpawn" type="Marker2D" parent="Markers"]
+position = Vector2(1260, 175)
+
+[node name="ExitPortalSpawn" type="Marker2D" parent="Markers"]
+position = Vector2(1996, 440)
+
+[node name="NPCs" type="Node2D" parent="."]
+
+[node name="IsolatedChildNPC" parent="NPCs" instance=ExtResource("4_child_npc")]
+position = Vector2(1260, 175)
+
+[node name="ExitPortal" parent="." instance=ExtResource("5_portal")]
+position = Vector2(1996, 440)
+target_scene_path = "res://scene/stage_2.tscn"
+
+[node name="AmbiencePlayer" type="AudioStreamPlayer" parent="."]
+volume_db = -10.0
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(260, 410)
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="ToyAirPlane1" parent="Enemies" instance=ExtResource("3_airplane")]
+position = Vector2(1060, 440)
+
+[node name="ToyAirPlane2" parent="Enemies" instance=ExtResource("3_airplane")]
+position = Vector2(1620, 470)

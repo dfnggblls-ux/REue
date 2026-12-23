@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://c3f3kgu3ooiad"]
+
+[ext_resource type="Script" uid="uid://lwrve5b26ofu" path="res://scripts/damage_popup.gd" id="1_jruf7"]
+
+[node name="DamagePopup" type="Node2D" unique_id=342257755]
+script = ExtResource("1_jruf7")
+
+[node name="Label" type="Label" parent="." unique_id=943224906]
+offset_right = 40.0
+offset_bottom = 23.0

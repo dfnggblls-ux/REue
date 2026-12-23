@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://0dobki1gsmqw"]
+
+[ext_resource type="Script" uid="uid://cypddqmp41mbw" path="res://scripts/training_dummy.gd" id="1_nyfnq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4kxuq"]
+size = Vector2(56, 56)
+
+[node name="TrainingDummy" type="Area2D" unique_id=634809555]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_nyfnq")
+max_health = 300
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=898147706]
+shape = SubResource("RectangleShape2D_4kxuq")

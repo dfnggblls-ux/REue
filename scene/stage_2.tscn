@@ -1,0 +1,103 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/stage_2.gd" id="1_stage2"]
+[ext_resource type="PackedScene" uid="uid://vm30xv1h74cv" path="res://scene/player.tscn" id="2_player"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_h"]
+size = Vector2(1152, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_v"]
+size = Vector2(64, 624)
+
+[node name="Stage2" type="Node2D"]
+script = ExtResource("1_stage2")
+
+[node name="Background" type="ColorRect" parent="."]
+offset_left = -320.0
+offset_top = -240.0
+offset_right = 1600.0
+offset_bottom = 960.0
+mouse_filter = 2
+color = Color(0.0588235, 0.0509804, 0.0666667, 1)
+
+[node name="FloorPlaceholder" type="Node2D" parent="."]
+
+[node name="MainFloor" type="ColorRect" parent="FloorPlaceholder"]
+offset_left = 128.0
+offset_top = 112.0
+offset_right = 1152.0
+offset_bottom = 608.0
+mouse_filter = 2
+color = Color(0.117647, 0.105882, 0.129412, 1)
+
+[node name="PlaceholderNote" type="Label" parent="FloorPlaceholder"]
+offset_left = 440.0
+offset_top = 148.0
+offset_right = 840.0
+offset_bottom = 184.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.62, 0.58, 0.66, 0.75)
+theme_override_font_sizes/font_size = 18
+text = "STAGE 2 — AREA PLACEHOLDER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Walls" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="WallTop" type="CollisionShape2D" parent="Walls"]
+position = Vector2(640, 80)
+shape = SubResource("RectangleShape2D_wall_h")
+
+[node name="WallBottom" type="CollisionShape2D" parent="Walls"]
+position = Vector2(640, 640)
+shape = SubResource("RectangleShape2D_wall_h")
+
+[node name="WallLeft" type="CollisionShape2D" parent="Walls"]
+position = Vector2(96, 360)
+shape = SubResource("RectangleShape2D_wall_v")
+
+[node name="WallRight" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1184, 360)
+shape = SubResource("RectangleShape2D_wall_v")
+
+[node name="WallVisuals" type="Node2D" parent="Walls"]
+
+[node name="TopVisual" type="ColorRect" parent="Walls/WallVisuals"]
+offset_left = 64.0
+offset_top = 48.0
+offset_right = 1216.0
+offset_bottom = 112.0
+mouse_filter = 2
+color = Color(0.196078, 0.172549, 0.215686, 1)
+
+[node name="BottomVisual" type="ColorRect" parent="Walls/WallVisuals"]
+offset_left = 64.0
+offset_top = 608.0
+offset_right = 1216.0
+offset_bottom = 672.0
+mouse_filter = 2
+color = Color(0.196078, 0.172549, 0.215686, 1)
+
+[node name="LeftVisual" type="ColorRect" parent="Walls/WallVisuals"]
+offset_left = 64.0
+offset_top = 48.0
+offset_right = 128.0
+offset_bottom = 672.0
+mouse_filter = 2
+color = Color(0.196078, 0.172549, 0.215686, 1)
+
+[node name="RightVisual" type="ColorRect" parent="Walls/WallVisuals"]
+offset_left = 1152.0
+offset_top = 48.0
+offset_right = 1216.0
+offset_bottom = 672.0
+mouse_filter = 2
+color = Color(0.196078, 0.172549, 0.215686, 1)
+
+[node name="AmbiencePlayer" type="AudioStreamPlayer" parent="."]
+volume_db = -10.0
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(260, 330)
