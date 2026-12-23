@@ -10,8 +10,11 @@
 - Main scene (`project.godot` line 14): `uid://bb2les2yvudxo` → `res://scene/main.tscn`
 - Genre: 2D top-down pixel-art narrative RPG.
 - Combat direction: real-time hack-and-slash, with directional movement, combo attacks, dodge/dash, enemy telegraphs, hit reactions, knockback, and boss encounters.
-- The developer handles character/enemy/NPC pixel-art sprites and game direction. A collaborator/friend handles map design and map art/tilesets. Antigravity handles coding, map/game systems, and Godot guidance.
-- Map art handoff timing: placeholder maps are used while building Stage 1 core gameplay (Steps 1.1–1.3). Map art for Stage 1 can be integrated once Stage 1 gameplay flow (including exit transition) is working. Target pixel scale to match Yuza (`16×32` px scaled `4×`): `16×16` px tiles rendered at `4×` (`64×64` px on screen), or `32×32` px tiles at `2×`.
+- **Team & roles (confirmed 2026-12-23):**
+  - **Dafkha:** Game systems, gameplay flow, character/enemy/NPC sprites, and main project/Git coordination. Mention Dafkha whenever a step needs system/code/Git actions.
+  - **Kinar:** Map design and map visual/interface art (working on a separate laptop, syncing via GitHub). Both Dafkha and Kinar are beginners in Godot and GitHub — always explain slowly, patiently, and concretely.
+  - **Antigravity:** Coding (GDScript), map/game technical setup, and step-by-step guidance for both Dafkha and Kinar.
+- Map art handoff timing: Stage 1 functional flow (Steps 1.1–1.3) is ready; next focus is Stage 1 map creation & asset integration with Kinar. Target pixel scale to match Yuza (`16×32` px scaled `4×`): `16×16` px tiles rendered at `4×` (`64×64` px on screen), or a full-map PNG at `1/4` resolution (`540×220` px scaled `4×`). Keep map visual assets in `assets/image/tileset/` (or a dedicated map subfolder) to minimize Git merge conflicts across laptops.
 
 ## 2. Verified project structure (`D:\r-eue`)
 Root files:
