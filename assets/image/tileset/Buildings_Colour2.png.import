@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bxvu2cjbp61xk"
-path="res://.godot/imported/WhatsApp Image 2026-12-23 at 1.14.12 PM.jpeg-9554c3026e58a06e53837f29506ccc88.ctex"
+uid="uid://bb301qc67sk08"
+path="res://.godot/imported/Buildings_Colour2.png-197049d5da55c133d5b32dcec3d56081.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/image/tileset/WhatsApp Image 2026-12-23 at 1.14.12 PM.jpeg"
-dest_files=["res://.godot/imported/WhatsApp Image 2026-12-23 at 1.14.12 PM.jpeg-9554c3026e58a06e53837f29506ccc88.ctex"]
+source_file="res://assets/image/tileset/Buildings_Colour2.png"
+dest_files=["res://.godot/imported/Buildings_Colour2.png-197049d5da55c133d5b32dcec3d56081.ctex"]
 
 [params]
 
