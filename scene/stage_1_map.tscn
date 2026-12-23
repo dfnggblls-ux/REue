@@ -1,0 +1,93 @@
+[gd_scene format=3]
+
+[ext_resource type="TileSet" path="res://resources/reue_tileset.tres" id="1_tileset"]
+[ext_resource type="Script" path="res://scripts/editor_guide.gd" id="2_guide"]
+
+[node name="Stage1Map" type="Node2D"]
+
+[node name="GroundLayer" type="TileMapLayer" parent="."]
+scale = Vector2(4, 4)
+tile_set = ExtResource("1_tileset")
+collision_enabled = false
+
+[node name="DecorLayer" type="TileMapLayer" parent="."]
+scale = Vector2(4, 4)
+tile_set = ExtResource("1_tileset")
+collision_enabled = false
+
+[node name="WallsAndObstaclesLayer" type="TileMapLayer" parent="."]
+scale = Vector2(4, 4)
+tile_set = ExtResource("1_tileset")
+
+[node name="EditorGuide" type="Node2D" parent="."]
+script = ExtResource("2_guide")
+
+[node name="PlayableBoundsHint" type="ReferenceRect" parent="EditorGuide"]
+offset_left = 80.0
+offset_top = 120.0
+offset_right = 2080.0
+offset_bottom = 760.0
+mouse_filter = 2
+border_color = Color(0.45, 0.7, 1.0, 0.65)
+border_width = 3.0
+editor_only = true
+
+[node name="PlayerStartHint" type="Label" parent="EditorGuide"]
+offset_left = 180.0
+offset_top = 380.0
+offset_right = 340.0
+offset_bottom = 440.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.45, 0.9, 0.55, 0.85)
+theme_override_font_sizes/font_size = 16
+text = "PLAYER START"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ChildNPCHint" type="Label" parent="EditorGuide"]
+offset_left = 1170.0
+offset_top = 145.0
+offset_right = 1350.0
+offset_bottom = 205.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.95, 0.85, 0.45, 0.85)
+theme_override_font_sizes/font_size = 16
+text = "ANAK KECIL"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Enemy1Hint" type="Label" parent="EditorGuide"]
+offset_left = 980.0
+offset_top = 410.0
+offset_right = 1140.0
+offset_bottom = 470.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.95, 0.45, 0.45, 0.85)
+theme_override_font_sizes/font_size = 16
+text = "MUSUH 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Enemy2Hint" type="Label" parent="EditorGuide"]
+offset_left = 1540.0
+offset_top = 440.0
+offset_right = 1700.0
+offset_bottom = 500.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.95, 0.45, 0.45, 0.85)
+theme_override_font_sizes/font_size = 16
+text = "MUSUH 2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ExitPortalHint" type="Label" parent="EditorGuide"]
+offset_left = 1916.0
+offset_top = 410.0
+offset_right = 2076.0
+offset_bottom = 470.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.65, 0.78, 1.0, 0.9)
+theme_override_font_sizes/font_size = 16
+text = "PINTU KELUAR"
+horizontal_alignment = 1
+vertical_alignment = 1

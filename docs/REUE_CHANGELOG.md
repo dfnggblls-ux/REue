@@ -104,6 +104,17 @@ This entry records the state described in the user's conversation. It is not an 
 - **Validation actually performed:** Inspected `assets/image/player/player idle.png` to align local Y coordinate (`+23`) with Yuza's shoes; verified all variables in `_draw()` are explicitly typed and `player.tscn` was untouched. Godot runtime visual check pending developer's `F6` test.
 - **Remaining known issues:** Developer to verify shadow position/visibility in Godot (`F6`) and confirm readiness to move into Stage 2 (Hermit Crab / Monster Kelomang) or Stage 1 map art integration.
 
+## 2026-12-23 — Ready-to-Paint Stage 1 TileSet & Map Scene for Kinar
+- **Goal:** Configure a `16×16` `TileSet` with Layer 1 collision polygons from Dafkha's newly added PNG tilesets and create a dedicated, Git-safe map painting scene (`scene/stage_1_map.tscn`) so Kinar can paint Stage 1 directly in Godot without manual collision setup.
+- **Files changed:**
+  - Created: `resources/reue_tileset.tres` (931 non-empty `16×16` tiles across 5 PNG atlases, all with Layer 1 `16×16` collision polygons), `scene/stage_1_map.tscn`, `scripts/editor_guide.gd`.
+  - Modified: `scene/stage_1.tscn` (instanced `Stage1Map` above placeholder floor/walls and behind `NPCs`/`Player`/`Enemies`), `docs/REUE_PROJECT_STATUS.md`, `docs/REUE_CHANGELOG.md`.
+- **Summary of implementation:**
+  - `stage_1_map.tscn` provides 3 `TileMapLayer` nodes scaled to `(4, 4)` (`64×64` px on screen, matching Yuza): `GroundLayer` (`collision_enabled = false`), `DecorLayer` (`collision_enabled = false`), and `WallsAndObstaclesLayer` (`collision_enabled = true`, Layer 1 solid collision for both `Player` and `ToyAirPlane`).
+  - Added `EditorGuide` (`ReferenceRect` + labeled spawn hints for `PLAYER START`, `ANAK KECIL`, `MUSUH 1`, `MUSUH 2`, `PINTU KELUAR`) that auto-hides in `_ready()` when the game runs.
+- **Validation actually performed:** Programmatic alpha scan of all 5 PNG atlases (`walls_floor.png`, `decorative_cracks_floor.png`, `decorative_cracks_walls.png`, `Objects.png`, `doors_lever_chest_animation.png`), static check of `reue_tileset.tres` header/footer and `stage_1_map.tscn` / `stage_1.tscn` references. Godot runtime test pending Dafkha's reload & push to GitHub, then Kinar's `git pull`.
+- **Remaining known issues:** Note to Dafkha that the 5 `WhatsApp Image ... .jpeg` files in `assets/image/tileset/` have solid white backgrounds (JPEG has no transparency) and `Pixel 16 v2 village free.png` (`282×276`) does not divide evenly by 16; convert the abandoned-house JPEGs to transparent PNG if desired as building props later.
+
 ## Documentation policy
 For every future approved code change, append:
 - Date

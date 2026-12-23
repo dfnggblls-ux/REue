@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://duimixmtx4ya4" path="res://scene/toy_airplane.tscn" id="3_airplane"]
 [ext_resource type="PackedScene" path="res://scene/isolated_child_npc.tscn" id="4_child_npc"]
 [ext_resource type="PackedScene" path="res://scene/stage_portal.tscn" id="5_portal"]
+[ext_resource type="PackedScene" path="res://scene/stage_1_map.tscn" id="6_stage1_map"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_h"]
 size = Vector2(2128, 64)
@@ -148,6 +149,8 @@ position = Vector2(1260, 175)
 
 [node name="ExitPortalSpawn" type="Marker2D" parent="Markers"]
 position = Vector2(1996, 440)
+
+[node name="Stage1Map" parent="." instance=ExtResource("6_stage1_map")]
 
 [node name="NPCs" type="Node2D" parent="."]
 

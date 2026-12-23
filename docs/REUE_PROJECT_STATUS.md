@@ -10,10 +10,10 @@
 - Main scene (`project.godot` line 14): `uid://bb2les2yvudxo` → `res://scene/main.tscn`
 - Genre: 2D top-down pixel-art narrative RPG.
 - Combat direction: real-time hack-and-slash, with directional movement, combo attacks, dodge/dash, enemy telegraphs, hit reactions, knockback, and boss encounters.
-- **Team & roles (confirmed 2026-12-23):**
-  - **Dafkha:** Game systems, gameplay flow, character/enemy/NPC sprites, and main project/Git coordination. Mention Dafkha whenever a step needs system/code/Git actions.
-  - **Kinar:** Map design and map visual/interface art (working on a separate laptop, syncing via GitHub). Both Dafkha and Kinar are beginners in Godot and GitHub — always explain slowly, patiently, and concretely.
-  - **Antigravity:** Coding (GDScript), map/game technical setup, and step-by-step guidance for both Dafkha and Kinar.
+- **Team & roles (updated 2026-12-23):**
+  - **Dafkha:** Game systems, gameplay flow, sourcing/making image assets (characters, enemies, tilesets), and main project/Git coordination.
+  - **Kinar:** Designing and painting the in-Godot maps (`scene/stage_1_map.tscn`, etc.) using the pre-configured `TileSet` & `TileMapLayer` setup (working on a separate laptop with Godot 4.7.2, syncing via GitHub).
+  - **Antigravity:** Coding (GDScript), TileSet/collision technical setup, and patient step-by-step guidance for both Dafkha and Kinar.
 - Map art handoff timing: Stage 1 functional flow (Steps 1.1–1.3) is ready; next focus is Stage 1 map creation & asset integration with Kinar. Target pixel scale to match Yuza (`16×32` px scaled `4×`): `16×16` px tiles rendered at `4×` (`64×64` px on screen), or a full-map PNG at `1/4` resolution (`540×220` px scaled `4×`). Keep map visual assets in `assets/image/tileset/` (or a dedicated map subfolder) to minimize Git merge conflicts across laptops.
 
 ## 2. Verified project structure (`D:\r-eue`)
@@ -25,10 +25,14 @@ Docs (`docs/`):
 - `REUE_STORY_BIBLE.md`
 - `REUE_CHANGELOG.md`
 
-Scripts (`scripts/` — 13 `.gd` files):
+Resources (`resources/`):
+- `reue_tileset.tres` (added 2026-12-23 — `TileSet` `16×16` with Layer 1 collision polygons pre-configured on 931 non-empty tiles across 5 clean PNG sheets: `walls_floor.png`, `decorative_cracks_floor.png`, `decorative_cracks_walls.png`, `Objects.png`, `doors_lever_chest_animation.png`).
+
+Scripts (`scripts/` — 14 `.gd` files):
 - `camera.gd` (`uid://dayerctnrp3s8`)
 - `damage_popup.gd` (`uid://lwrve5b26ofu`)
 - `damage_tester.gd` (`uid://bfdx4bcu87wx1`)
+- `editor_guide.gd` (added 2026-12-23 — auto-hides map editor reference labels when running the game)
 - `enemy_base.gd` (`uid://ck0hrt03vs3l`)
 - `enemy_hurtbox.gd` (`uid://dckjhm7yry0qw`)
 - `hitstop_manager.gd` (`uid://dcrpa5edjayv6`)
@@ -41,13 +45,14 @@ Scripts (`scripts/` — 13 `.gd` files):
 - `training_dummy.gd` (`uid://cypddqmp41mbw`)
 - **Verified absent:** No `PlayerStats.gd` or `player_stats.gd` exists anywhere in `D:\r-eue` (only historical editor folding cache files from 2026-12-15 remain under `.godot/editor/`).
 
-Scenes (`scene/` — 10 `.tscn` files):
+Scenes (`scene/` — 11 `.tscn` files):
 - `damage_popup.tscn` (`uid://c3f3kgu3ooiad`)
 - `damage_tester.tscn` (`uid://cf44ws8xgirtp`)
 - `isolated_child_npc.tscn` (added 2026-12-23 — Stage 1 silent child NPC, runtime verified)
 - `main.tscn` (`uid://bb2les2yvudxo`) — combat test sandbox (still `run/main_scene` for now); instances `player.tscn`, `training_dummy.tscn`, `damage_tester.tscn`, and `toy_airplane.tscn`.
 - `player.tscn` (`uid://vm30xv1h74cv`)
-- `stage_1.tscn` (Stage 1 complete vertical slice: placeholder floor/walls, camera limits, `IsolatedChildNPC`, `ExitPortal` → `stage_2.tscn`, `AmbiencePlayer`, `Player`, and 2 `ToyAirPlane` enemies; Steps 1.1 & 1.2 verified `0` errors via `F6`; Step 1.3 needs `F6` test).
+- `stage_1.tscn` (Stage 1 vertical slice: placeholder floor/walls + `Stage1Map` instance, camera limits, `IsolatedChildNPC`, `ExitPortal` → `stage_2.tscn`, `AmbiencePlayer`, `Player`, and 2 `ToyAirPlane` enemies).
+- `stage_1_map.tscn` (added 2026-12-23 — dedicated map painting scene for Kinar with 3 `scale=(4,4)` `TileMapLayer`s: `GroundLayer` [no collision], `DecorLayer` [no collision], `WallsAndObstaclesLayer` [Layer 1 solid collision] + auto-hiding `EditorGuide`).
 - `stage_2.tscn` (added 2026-12-23 — minimal placeholder destination room for Stage 1 exit transition test).
 - `stage_portal.tscn` (added 2026-12-23 — reusable portal with `InteractionArea`, `[E]` label, placeholder glowing door, and `TransitionLayer/FadeRect`).
 - `toy_airplane.tscn` (`uid://duimixmtx4ya4`) — **instanced by `main.tscn` and `stage_1.tscn`**; `charge_enabled` restored to script default (`true`) on 2026-12-23. *(Duplicate `toy_air_plane.tscn` was deleted on 2026-12-23 with developer approval.)*
@@ -58,7 +63,7 @@ Assets (`assets/`):
 - `assets/backsound/` (empty)
 - `assets/image/enemy/` (`Skeleton.png`, `Slime_Green.png`)
 - `assets/image/player/` (`16x32 Hit.png`, `16x32 Punch.png`, `16x32 Walk.png`, `player attack 2.png`, `player attack 3.png`, `player idle.png`, plus `.pxo` source files `attackenemy.pxo`, `player attack 2.pxo`)
-- `assets/image/tileset/` (empty)
+- `assets/image/tileset/` (populated 2026-12-23 by Dafkha: 11 clean `16×16` PNG sheets incl. `walls_floor.png`, `decorative_cracks_floor.png`, `decorative_cracks_walls.png`, `Objects.png`, `doors_lever_chest_animation.png`; plus `Pixel 16 v2 village free.png` [282×276 uneven grid] and 5 `.jpeg` images [white non-transparent backgrounds — need PNG transparency conversion before direct use as props]).
 - `assets/image/UI/` (`LifeBarMiniProgress.png`, `LifeBarMiniUnder.png`)
 
 ### Autoload (`project.godot` lines 18–20, verified)
