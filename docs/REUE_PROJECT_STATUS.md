@@ -26,7 +26,7 @@ Docs (`docs/`):
 - `REUE_CHANGELOG.md`
 
 Resources (`resources/`):
-- `reue_tileset.tres` (added 2026-12-23 — `TileSet` `16×16` with Layer 1 collision polygons pre-configured on 931 non-empty tiles across 5 clean PNG sheets: `walls_floor.png`, `decorative_cracks_floor.png`, `decorative_cracks_walls.png`, `Objects.png`, `doors_lever_chest_animation.png`).
+- `reue_tileset.tres` (updated 2026-12-23 — cleaned from 5,322 to 1,722 lines by removing broken out-of-bounds `sources/3` and unused `sources/10`; retains `walls_floor.png`, `decorative_cracks_floor.png`, `decorative_cracks_walls.png`, `doors_lever_chest_animation.png`, `grass.png`, `plains.png`, and `Objects.png` [`sources/11`] with trunk-only collision polygons on big trees and solid collision on bushes/stumps/rocks).
 
 Scripts (`scripts/` — 14 `.gd` files):
 - `camera.gd` (`uid://dayerctnrp3s8`)
@@ -43,6 +43,7 @@ Scripts (`scripts/` — 14 `.gd` files):
 - `stage_2.gd` (added 2026-12-23 — Stage 2 placeholder room camera limits & ambience controller)
 - `stage_portal.gd` (added 2026-12-23 — reusable stage exit portal with `[E]` prompt and black fade transition)
 - `training_dummy.gd` (`uid://cypddqmp41mbw`)
+- `warp_portal.gd` (added 2026-12-23 — paired intra-stage teleport portal with `[E]` prompt and brief fade)
 - **Verified absent:** No `PlayerStats.gd` or `player_stats.gd` exists anywhere in `D:\r-eue` (only historical editor folding cache files from 2026-12-15 remain under `.godot/editor/`).
 
 Scenes (`scene/` — 11 `.tscn` files):
@@ -51,10 +52,11 @@ Scenes (`scene/` — 11 `.tscn` files):
 - `isolated_child_npc.tscn` (added 2026-12-23 — Stage 1 silent child NPC, runtime verified)
 - `main.tscn` (`uid://bb2les2yvudxo`) — combat test sandbox (still `run/main_scene` for now); instances `player.tscn`, `training_dummy.tscn`, `damage_tester.tscn`, and `toy_airplane.tscn`.
 - `player.tscn` (`uid://vm30xv1h74cv`)
-- `stage_1.tscn` (Stage 1 vertical slice: placeholder floor/walls + `Stage1Map` instance, camera limits, `IsolatedChildNPC`, `ExitPortal` → `stage_2.tscn`, `AmbiencePlayer`, `Player`, and 2 `ToyAirPlane` enemies).
-- `stage_1_map.tscn` (added 2026-12-23 — dedicated map painting scene for Kinar with 3 `scale=(4,4)` `TileMapLayer`s: `GroundLayer` [no collision], `DecorLayer` [no collision], `WallsAndObstaclesLayer` [Layer 1 solid collision] + auto-hiding `EditorGuide`).
+- `stage_1.tscn` (updated 2026-12-23 — full 9-room blueprint integration: `Player` in Room A Spawn, `IsolatedChildNPC` in Room D, 4 `ToyAirPlane`s in Rooms C & E, placeholder `ToyAirPlaneBoss` in Room H Boss Arena, 4 paired `WarpPortal`s `1A↔1B`, `2A↔2B`, `3A↔3B`, `4A↔4B`, and `ExitPortal` `ST2` between H & I; camera limits `-128..9472`, `-896..7360`; pending `F6` test).
+- `stage_1_map.tscn` (rebuilt 2026-12-23 to match `REUE_Stage1_TileMap_Blueprint_Lengkap.png`: 9 rooms `A–I`, 16 main corridors `M01–M16`, 12 secret grass paths `S01–S12`, 6,818 ground tiles, 1,999 airtight Layer 1 stone wall tiles, 14 inset trees on `TreesLayer` [`z_index = 10`], 10 decor tiles, 15 abandoned house/dead-tree `Sprite2D`s across zones `B01–B12`, room `EditorGuide` labels, and melancholic `CanvasModulate`).
 - `stage_2.tscn` (added 2026-12-23 — minimal placeholder destination room for Stage 1 exit transition test).
 - `stage_portal.tscn` (added 2026-12-23 — reusable portal with `InteractionArea`, `[E]` label, placeholder glowing door, and `TransitionLayer/FadeRect`).
+- `warp_portal.tscn` (added 2026-12-23 — reusable paired intra-stage teleport portal).
 - `toy_airplane.tscn` (`uid://duimixmtx4ya4`) — **instanced by `main.tscn` and `stage_1.tscn`**; `charge_enabled` restored to script default (`true`) on 2026-12-23. *(Duplicate `toy_air_plane.tscn` was deleted on 2026-12-23 with developer approval.)*
 - `training_dummy.tscn` (`uid://0dobki1gsmqw`)
 
@@ -142,9 +144,10 @@ Developer ran `main.tscn` (`F5`) in `Godot 4.7.1.stable` and shared a screenshot
 - `DamageTester` (`damage_tester.tscn`): Layer 0 / Mask 8.
 
 ## 7. Remaining risks & recommended next order of work
-1. **Stage 1 Steps 1.1–1.3 — VERIFIED (2026-12-23):** Full Stage 1 vertical slice works end-to-end (`stage_1.tscn` → silent `IsolatedChildNPC` → `ToyAirPlane` combat → `ExitPortal` fade transition → `stage_2.tscn`).
-2. **Player code-drawn ground shadow (`scripts/player.gd`) — IMPLEMENTED (2026-12-23), NEEDS VISUAL `F6` CHECK:**
-   - Draws a crisp 3-row pixel-art oval shadow beneath Yuza's feet (`shadow_offset = Vector2(0, 23)`, `shadow_width = 14.0`, `shadow_color = Color(0, 0, 0, 0.48)`) with zero changes to `player.tscn`.
-3. **Next recommended steps (awaiting developer approval):**
-   - **Stage 1 map art integration** whenever collaborator's Stage 1 map/tileset is ready.
-   - **Stage 2 build-out — Step 2.1:** Design & implement Stage 2 layout + first prototype of the **Hermit Crab (Monster Kelomang bermata banyak)** enemy.
+1. **Stage 1 Full 9-Room Blueprint Map (2026-12-23) — GENERATED, NEEDS `F6` VISUAL & WALKTHROUGH CHECK:**
+   - Rebuilt `scene/stage_1_map.tscn` directly from `REUE_Stage1_TileMap_Blueprint_Lengkap.png` (rooms `A–I`, corridors `M01–M16`, secret paths `S01–S12`, 15 background houses across `B01–B12`, 14 strictly inset trees on `TreesLayer`).
+   - Added paired `WarpPortal` (`1A↔1B`, `2A↔2B`, `3A↔3B`, `4A↔4B`) and wired all Stage 1 spawns, enemies, boss placeholder, and `ST2` exit portal in `scene/stage_1.tscn`.
+   - Developer to inspect in Godot 2D Editor (`stage_1_map.tscn`) and test via `F6` (`stage_1.tscn`) to catch any visual offsets (e.g., background building placement or tree offsets) before further polish.
+2. **Next recommended steps (after Stage 1 blueprint map passes walkthrough):**
+   - Tweak any building/tree/portal visual offsets reported by developer.
+   - Optionally lock `ST2` until `ToyAirPlaneBoss` in Room H is defeated, or proceed to Stage 2 (Hermit Crab / Monster Kelomang).

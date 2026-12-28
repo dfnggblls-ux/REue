@@ -6,10 +6,10 @@ extends Node2D
 # ========================================
 
 @export var use_camera_limits: bool = true
-@export var camera_limit_left: int = 0
-@export var camera_limit_top: int = 0
-@export var camera_limit_right: int = 2160
-@export var camera_limit_bottom: int = 880
+@export var camera_limit_left: int = -128
+@export var camera_limit_top: int = -896
+@export var camera_limit_right: int = 9472
+@export var camera_limit_bottom: int = 7360
 
 
 # ========================================
