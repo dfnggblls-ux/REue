@@ -48,5 +48,12 @@ Respond in Indonesian and include:
 6. Step-by-step instructions for the developer to test in Godot, with expected results.
 7. What the next smallest recommended step is.
 
+## Stage architecture & team workflow (Dafkha & Kinar)
+- **Dafkha** handles gameplay systems, combat, sprites, and Git coordination; **Kinar** designs/paints maps on a separate laptop via GitHub.
+- **Skeleton first, polish later:** Build playable Stage 1 through Stage 5 (and ending) end-to-end before spending time polishing individual stage details.
+- **Dedicated map scene per stage:** Every `scene/stage_X.tscn` MUST instance its own `scene/stage_X_map.tscn` (containing 4 `scale = (4, 4)` `TileMapLayer`s — `GroundLayer`, `DecorLayer`, `WallsAndObstaclesLayer`, `TreesLayer` [`z_index = 10`] using `res://resources/reue_tileset.tres` — plus `EditorGuide` with `scripts/editor_guide.gd`) so Kinar can edit maps without conflicting with gameplay scripts or stage scenes.
+- **Lock instanced maps at `(0, 0)`:** Always keep `StageXMap` inside `scene/stage_X.tscn` at `position = Vector2(0, 0)` with `metadata/_edit_lock_ = true` so it cannot be accidentally shifted away from spawns, enemies, and portals.
+- **Godot 4.7 GDScript strict typing:** Never use `:=` on expressions containing `.get(...)` or other `Variant` values; always write explicit types (`: bool`, `: float`, `: Node2D`, etc.) to avoid parser errors in Godot 4.7.1.
+
 ## Game identity
 REue is a melancholic, psychological, story-driven top-down pixel RPG with real-time hack-and-slash combat. Its combat should feel responsive and readable, but the emotional storytelling and symbolic meaning are equally important. Do not turn it into a generic fantasy action game.

@@ -93,7 +93,15 @@ position = Vector2(640, 6600)
 [node name="Enemies" type="Node2D" parent="." unique_id=987594770]
 
 [node name="ToyAirPlane1" parent="Enemies" unique_id=1812378466 instance=ExtResource("3_airplane")]
-position = Vector2(2624, 5760)
+position = Vector2(2640, 5776)
+
+[node name="ToyAirPlane6" parent="Enemies" unique_id=261848977 instance=ExtResource("3_airplane")]
+position = Vector2(2945, 6202)
+show_attack_debug = false
+
+[node name="ToyAirPlane5" parent="Enemies" unique_id=2044481400 instance=ExtResource("3_airplane")]
+position = Vector2(2509, 6120)
+show_attack_debug = false
 
 [node name="ToyAirPlane2" parent="Enemies" unique_id=976656782 instance=ExtResource("3_airplane")]
 position = Vector2(3200, 6016)

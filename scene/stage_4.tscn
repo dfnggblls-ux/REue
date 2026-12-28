@@ -1,0 +1,58 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/stage_4.gd" id="1_stage4"]
+[ext_resource type="PackedScene" uid="uid://vm30xv1h74cv" path="res://scene/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scene/mother_figure.tscn" id="3_mother"]
+[ext_resource type="PackedScene" path="res://scene/stage_portal.tscn" id="4_portal"]
+[ext_resource type="PackedScene" path="res://scene/stage_4_map.tscn" id="5_stage4_map"]
+[ext_resource type="Script" path="res://scripts/chaos_overlay.gd" id="6_chaos_overlay"]
+
+[node name="Stage4" type="Node2D"]
+script = ExtResource("1_stage4")
+
+[node name="Background" type="ColorRect" parent="."]
+offset_left = -320.0
+offset_top = -240.0
+offset_right = 2240.0
+offset_bottom = 1360.0
+mouse_filter = 2
+color = Color(0.0823529, 0.0823529, 0.0941176, 1)
+
+[node name="Stage4Map" parent="." instance=ExtResource("5_stage4_map")]
+metadata/_edit_lock_ = true
+
+[node name="StageModulate" type="CanvasModulate" parent="."]
+color = Color(0.96, 0.95, 0.93, 1)
+
+[node name="ChaosOverlay" type="CanvasLayer" parent="."]
+layer = 50
+
+[node name="HeartbeatVignette" type="Control" parent="ChaosOverlay"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("6_chaos_overlay")
+
+[node name="CalmAmbiencePlayer" type="AudioStreamPlayer" parent="."]
+volume_db = -10.0
+
+[node name="ChaosAmbiencePlayer" type="AudioStreamPlayer" parent="."]
+volume_db = -6.0
+
+[node name="HeartbeatPlayer" type="AudioStreamPlayer" parent="."]
+volume_db = -4.0
+
+[node name="ExitPortal" parent="." instance=ExtResource("4_portal")]
+position = Vector2(1640, 540)
+portal_color = Color(0.82, 0.84, 0.9, 0.85)
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(280, 520)
+
+[node name="MotherFigure" parent="." instance=ExtResource("3_mother")]
+position = Vector2(1280, 540)

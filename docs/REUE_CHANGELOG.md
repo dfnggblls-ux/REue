@@ -139,6 +139,66 @@ This entry records the state described in the user's conversation. It is not an 
 - **Validation actually performed:** Static verification of `scene/stage_1.tscn` and `scene/stage_1_map.tscn` coordinates. Godot runtime `F6` check pending developer reload (`Don't Save`).
 - **Remaining known issues:** Developer to run `Project -> Reload Current Project` (`Don't Save`) and verify `F6` walkthrough in `stage_1.tscn`.
 
+## 2026-12-28 — Wire Enemy Sprite Animations into `toy_airplane.tscn` & `enemy_base.gd`
+- **Goal:** Build complete `SpriteFrames` animations for `ToyAirPlane` from `enemyidle.png`, `runningenemy.png`, and `attackenemy.png`, and connect directional idle/run/attack animation playback in `scripts/enemy_base.gd`.
+- **Files changed:** `scene/toy_airplane.tscn`, `scripts/enemy_base.gd`, `docs/REUE_PROJECT_STATUS.md`, `docs/REUE_CHANGELOG.md`.
+- **Summary of implementation:**
+  - Verified all three PNGs are `192×96` (`6×3` grid of `32×32` frames) and confirmed row directions visually: `enemyidle.png` & `runningenemy.png` use Row 0 = Left, Row 1 = Up, Row 2 = Down, while `attackenemy.png` uses Row 0 = Up, Row 1 = Down, Row 2 = Left.
+  - Populated `AnimatedSprite2D` (`scale = Vector2(4, 4)`, `position = Vector2(0, -12)`) in `scene/toy_airplane.tscn` with all 9 animations (54 frames total) and set `show_placeholder = false`.
+  - Added `update_enemy_animation()` & `play_enemy_animation()` (with `flip_h = dir.x > 0.0` since side sprites face left) to `scripts/enemy_base.gd`, plus raised the health bar Y offset to `-66` when `show_placeholder` is `false` so it sits cleanly above the sprite's head.
+- **Validation actually performed:** Visual pixel inspection of all 3 sprite sheets, exact row-order verification, static review of `toy_airplane.tscn` and `enemy_base.gd` (all new variables explicitly typed). Godot runtime test pending developer's reload & `F6` check.
+- **Remaining known issues:** Needs manual `F6` visual check in Godot to confirm animation speeds, facing directions (up/down/left/right), and attack timing feel right.
+
+## 2026-12-28 — Add Enemy Pixel Ground Shadow & Build Stage 2 (Long Corridor + Giant Hermit Crab Boss)
+- **Goal:** Add a pixel-art ground shadow beneath Stage 1 enemies in `enemy_base.gd`, and build Stage 2 as a long straight corridor containing a single giant Hermit Crab boss with distinct giant-boss attack patterns.
+- **Files changed:**
+  - Modified: `scripts/enemy_base.gd` (added configurable pixel ground shadow in `_draw()`), `scene/stage_2.tscn` & `scripts/stage_2.gd` (rebuilt as `2944×480` straight dark corridor with boss-locked exit portal), `docs/REUE_PROJECT_STATUS.md`, `docs/REUE_CHANGELOG.md`.
+  - Created: `scene/boss_projectile.tscn`, `scripts/boss_projectile.gd`, `scene/hermit_crab_boss.tscn`, `scripts/hermit_crab_boss.gd`.
+- **Summary of implementation:**
+  - `HermitCrabBoss` (`400 HP`, `knockback_resistance = 0.78`, `BossHUD` bottom bar, `AnimatedSprite2D` ready for future art, multi-eyed crab placeholder with eyes tracking Yuza, giant pixel shadow) uses 3 distinct giant patterns:
+    1. `CLAW_SLAM`: large crimson AoE telegraph (`radius = 128`, `25` dmg) + heavy camera shake.
+    2. `JUDGMENT_GAZE`: telegraphed fan of `5` (Phase 2 `<= 50%` HP: `7`) eye-orb projectiles (`15` dmg each).
+    3. `SHELL_SHIFT`: armored `SHELL_GUARD` (`25%` dmg taken) → heavy corridor `SHELL_SURGE` (`25` dmg) → `EXPOSED` vulnerability window (`1.5×` bonus dmg taken).
+  - `stage_2.gd` keeps `ExitPortal` hidden/disabled until `HermitCrabBoss.boss_defeated` fires.
+- **Validation actually performed:** Static review of all new scripts (`boss_projectile.gd`, `hermit_crab_boss.gd`, `stage_2.gd`, `enemy_base.gd`) verifying explicit types (no Variant `:=` pitfalls), collision layers (Boss body Layer 16/Mask 1, Hurtbox Layer 4, Projectile Mask 9 = Walls + PlayerHurtbox), and node paths. Godot runtime `F6` test pending developer check.
+- **Remaining known issues:** Needs manual `F6` test in Godot on `stage_2.tscn` (and `main.tscn`/`stage_1.tscn` for enemy shadow). Stage 2 `ExitPortal` `target_scene_path` is empty until Stage 3 is created.
+
+## 2026-12-28 — Implement Dash-Cancel in `scripts/player.gd`
+- **Goal:** Improve hack-and-slash combat responsiveness by allowing Yuza to cancel attack animations and finisher recovery directly into Dash (`K` / Right Mouse Button) when Dash is off cooldown, per developer design approval (Option 3).
+- **Files changed:** `scripts/player.gd`, `docs/REUE_PROJECT_STATUS.md`, `docs/REUE_CHANGELOG.md`.
+- **Summary of implementation:**
+  - Moved the `dash` input check ahead of `is_attacking` and `recovery_left` in `_physics_process()` (while keeping it after `is_dead`, `player_knockback_time_left`, `hitstun_time_left`, and `is_dashing` so Yuza still cannot cancel out of hitstun/knockback).
+  - Added `cancel_attack_for_dash()` to cleanly reset `is_attacking`, `attack_buffered`, `combo_step`, `combo_time_left`, `recovery_left`, `hit_targets`, and deactivate `AttackHitbox` (`set_hitbox_active(false)`) before starting the dash.
+  - Updated `update_dash_ui()` so Dash HUD shows `READY` during attacks/recovery instead of `BUSY` when cooldown is complete.
+- **Validation actually performed:** Static review of `scripts/player.gd` lines 245–290, `cancel_attack_for_dash()`, and `update_dash_ui()`. Godot runtime feel test pending developer's `F6` test on `stage_2.tscn`.
+- **Remaining known issues:** Pending developer runtime feel check in Stage 2 boss fight; next stage is Stage 3 (Giant Hand boss + bottles + distorted audio).
+
+## 2026-12-28 — Extract `stage_2_map.tscn` & Build Stage 3 (`GiantHandBoss`, `stage_3_map.tscn`, `stage_3.tscn`)
+- **Goal:** Give every stage its own dedicated map scene for Kinar (`stage_2_map.tscn`, `stage_3_map.tscn`), wire Stage 2's exit to Stage 3, and implement Stage 3 (Abuse at Home + Giant Hand Boss throwing bottles & distorted noise).
+- **Files changed:**
+  - Created: `scene/stage_2_map.tscn`, `scene/stage_3_map.tscn`, `scene/stage_3.tscn`, `scripts/stage_3.gd`, `scene/bottle_projectile.tscn`, `scripts/bottle_projectile.gd`, `scene/giant_hand_boss.tscn`, `scripts/giant_hand_boss.gd`.
+  - Modified: `scene/stage_2.tscn` (uses locked `Stage2Map` at `(0,0)`, `ExitPortal` points to `res://scene/stage_3.tscn`), `docs/REUE_PROJECT_STATUS.md`, `docs/REUE_CHANGELOG.md`.
+- **Summary of implementation:**
+  - Extracted Stage 2's placeholder corridor & walls into `scene/stage_2_map.tscn` alongside 4 ready-to-paint `TileMapLayer` nodes (`GroundLayer`, `DecorLayer`, `WallsAndObstaclesLayer`, `TreesLayer`) + `EditorGuide`, and locked `Stage2Map` at `(0,0)` in `stage_2.tscn`.
+  - Built Stage 3 (`1792×960` messy home arena) with dedicated `stage_3_map.tscn` locked at `(0,0)` and `GiantHandBoss` (`420 HP`, `knockback_resistance = 0.82`) featuring 3 patterns: `BOTTLE_THROW` (3/4 spinning shattering glass bottles), `PALM_SLAP` (wide rectangular sweep + heavy camera shake), and `FIST_CRUSH` (2/3 sequential giant fist slams + heavy camera shake), accompanied by visual distorted noise ripples, trembling static text, and `DistortedVoicePlayer` audio slot.
+- **Validation actually performed:** Static review of all new scripts (`bottle_projectile.gd`, `giant_hand_boss.gd`, `stage_3.gd`) verifying explicit types, collision layers, locked map instances, and node paths. Godot runtime `F6` test pending developer check.
+- **Remaining known issues:** Needs manual `F6` test on `stage_2.tscn` (verify map & transition to Stage 3) and `stage_3.tscn` (verify Giant Hand Boss patterns). `/learn` rule proposal created in `learning_proposal.md` awaiting developer review before editing `AGENTS.md`.
+
+## 2026-12-28 — Apply `/learn` Rules to `AGENTS.md` & Build Stage 4 (Mother — Calm → Psycho Heartbeat Chaos → Silence)
+- **Goal:** Persist approved team workflow & Godot 4.7 rules into `AGENTS.md` (`/learn`), build Stage 4 (`MotherFigure` who does not fight back, forcing Yuza to kill her under an escalating psycho heartbeat state to unlock Stage 5), provide a dedicated `stage_4_map.tscn` for Kinar, and wire Stage 3's exit portal to Stage 4.
+- **Files changed:**
+  - Modified: `AGENTS.md` (added `Stage architecture & team workflow (Dafkha & Kinar)` section), `scene/stage_3.tscn` (`ExitPortal` wired to `res://scene/stage_4.tscn`), `docs/REUE_PROJECT_STATUS.md`, `docs/REUE_CHANGELOG.md`.
+  - Created: `scene/mother_figure.tscn`, `scripts/mother_figure.gd`, `scripts/chaos_overlay.gd`, `scene/stage_4_map.tscn`, `scene/stage_4.tscn`, `scripts/stage_4.gd`.
+- **Summary of implementation:**
+  - `MotherFigure` (`200 HP`, `knockback_resistance = 0.85`, Layer 16 body / Layer 4 `EnemyHurtbox` / Layer 0 Mask 8 `ProximityArea` radius `290`) stands silently, never attacks, never speaks, and emits `proximity_triggered`, `health_changed`, and `mother_defeated`. Includes pixel ground shadow, calm aura shifting to trembling crimson stress ring, quiet overhead HP bar after chaos/hit, and `AnimatedSprite2D` slot for future art.
+  - `stage_4.gd` + `chaos_overlay.gd` (`CanvasLayer` layer `50`, `mouse_filter = 2`) manage 3 phases:
+    1. `CALM`: brighter soft-lit sanctuary (`StageModulate`), gentle aura, `CalmAmbiencePlayer` slot, hidden/disabled `ExitPortal`.
+    2. `CHAOS` (triggered abruptly on approaching or striking Mother): cuts calm ambience, activates `ChaosAmbiencePlayer` & `HeartbeatPlayer` slots, drives an accelerating double-beat *lub-dub* heartbeat (~75 BPM → ~143 BPM as Mother's HP drops) with crimson screen wash, pulsing edge vignette, subtle static glitch lines, darkening crimson `CanvasModulate`, and physical `Player/Camera2D.zoom` heartbeat throbbing + hit spikes.
+    3. `AFTERMATH` (when Mother falls): abruptly cuts chaos audio and overlay into cold desaturated grey silence, smoothly restores camera zoom to `Vector2.ONE`, and reveals/unlocks `ExitPortal` for Stage 5.
+  - Created dedicated `scene/stage_4_map.tscn` (`1664×832` room bounds, 4 `TileMapLayer` nodes + `EditorGuide`) instanced and locked at `(0, 0)` (`metadata/_edit_lock_ = true`) inside `scene/stage_4.tscn`.
+- **Validation actually performed:** Static check confirming explicit typing across `mother_figure.gd`, `chaos_overlay.gd`, and `stage_4.gd` (zero `:=` matches), exact node paths matching `stage_4.tscn` / `mother_figure.tscn`, collision layers matching Player (`AttackHitbox` Mask 4 → `EnemyHurtbox` Layer 4; `PlayerHurtbox` Layer 8 → `ProximityArea` Mask 8), and verified total counts (`23` scripts, `22` scenes). Godot runtime `F6` test not run via CLI; manual verification steps provided to developer.
+- **Remaining known issues:** Needs manual `Reload Current Project` + `F6` test in Godot on `stage_4.tscn`. Stage 4 `ExitPortal` `target_scene_path` is empty until Stage 5 is created.
+
 ## Documentation policy
 For every future approved code change, append:
 - Date

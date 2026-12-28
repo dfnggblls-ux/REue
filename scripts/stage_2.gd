@@ -2,14 +2,22 @@ extends Node2D
 
 
 # ========================================
-# STAGE 2 CAMERA SETTINGS
+# STAGE 2 CAMERA SETTINGS (LORONG PANJANG)
 # ========================================
 
 @export var use_camera_limits: bool = true
-@export var camera_limit_left: int = 0
+@export var camera_limit_left: int = 64
 @export var camera_limit_top: int = 0
-@export var camera_limit_right: int = 1280
-@export var camera_limit_bottom: int = 720
+@export var camera_limit_right: int = 3136
+@export var camera_limit_bottom: int = 800
+
+
+# ========================================
+# NODE REFERENCES
+# ========================================
+
+@onready var boss: Node = get_node_or_null("HermitCrabBoss")
+@onready var exit_portal: Node2D = get_node_or_null("ExitPortal") as Node2D
 
 
 # ========================================
@@ -19,6 +27,7 @@ extends Node2D
 func _ready() -> void:
 	apply_camera_limits()
 	start_ambience()
+	setup_boss_exit_lock()
 
 
 func apply_camera_limits() -> void:
@@ -40,3 +49,23 @@ func start_ambience() -> void:
 	var ambience: AudioStreamPlayer = get_node_or_null("AmbiencePlayer") as AudioStreamPlayer
 	if ambience != null and ambience.stream != null and not ambience.playing:
 		ambience.play()
+
+
+func setup_boss_exit_lock() -> void:
+	if exit_portal == null:
+		return
+
+	if boss != null and boss.has_signal("boss_defeated"):
+		# Kunci pintu keluar sampai Boss Stage 2 dikalahkan
+		exit_portal.visible = false
+		exit_portal.process_mode = Node.PROCESS_MODE_DISABLED
+		boss.connect("boss_defeated", _on_boss_defeated)
+
+
+func _on_boss_defeated() -> void:
+	if exit_portal == null:
+		return
+
+	exit_portal.visible = true
+	exit_portal.process_mode = Node.PROCESS_MODE_INHERIT
+	print("Stage 2: Exit Portal UNLOCKED!")

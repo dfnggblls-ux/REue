@@ -247,6 +247,20 @@ func _physics_process(delta: float) -> void:
 		process_dash(delta)
 		return
 
+	# DASH INPUT (mendukung Dash-Cancel saat menyerang / finisher recovery)
+	if Input.is_action_just_pressed("dash"):
+
+		if dash_cooldown_left <= 0.0:
+
+			if is_attacking or recovery_left > 0.0:
+				cancel_attack_for_dash()
+
+			start_dash()
+
+			if is_dashing:
+				process_dash(delta)
+				return
+
 	# ATTACK & INPUT BUFFER
 	if is_attacking:
 
@@ -266,17 +280,6 @@ func _physics_process(delta: float) -> void:
 
 		process_animation()
 		return
-
-	# DASH INPUT
-	if Input.is_action_just_pressed("dash"):
-
-		if dash_cooldown_left <= 0.0:
-
-			start_dash()
-
-			if is_dashing:
-				process_dash(delta)
-				return
 
 	# COMBO WINDOW
 	if combo_time_left > 0.0 and not attack_buffered:
@@ -1145,6 +1148,19 @@ func process_player_knockback(delta: float) -> void:
 # DASH SYSTEM
 # ========================================
 
+func cancel_attack_for_dash() -> void:
+
+	is_attacking = false
+	attack_buffered = false
+	combo_step = 0
+	combo_time_left = 0.0
+	recovery_left = 0.0
+	hit_targets.clear()
+	set_hitbox_active(false)
+
+	print("Attack Cancelled by Dash!")
+
+
 func start_dash() -> void:
 
 	if dash_cooldown_left > 0.0:
@@ -1449,11 +1465,9 @@ func update_dash_ui() -> void:
 	# Cooldown selesai
 	dash_bar.value = 100
 
-	# Periksa apakah player sedang sibuk
+	# Periksa apakah player sedang sibuk (hitstun / knockback tidak bisa di-cancel)
 	if (
-		is_attacking
-		or recovery_left > 0.0
-		or hitstun_time_left > 0.0
+		hitstun_time_left > 0.0
 		or player_knockback_time_left > 0.0
 	):
 

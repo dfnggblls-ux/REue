@@ -1,0 +1,160 @@
+[gd_scene format=3]
+
+[ext_resource type="TileSet" uid="uid://cbh3y87yvs4rp" path="res://resources/reue_tileset.tres" id="1_tileset"]
+[ext_resource type="Script" uid="uid://d2pwypoh6mfuy" path="res://scripts/editor_guide.gd" id="2_guide"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_room_h"]
+size = Vector2(1792, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_room_v"]
+size = Vector2(64, 960)
+
+[node name="Stage4Map" type="Node2D"]
+
+[node name="FloorPlaceholder" type="Node2D" parent="."]
+
+[node name="SanctuaryFloor" type="ColorRect" parent="FloorPlaceholder"]
+offset_left = 128.0
+offset_top = 128.0
+offset_right = 1792.0
+offset_bottom = 960.0
+mouse_filter = 2
+color = Color(0.247059, 0.243137, 0.258824, 1)
+
+[node name="CalmLightPath" type="ColorRect" parent="FloorPlaceholder"]
+offset_left = 224.0
+offset_top = 480.0
+offset_right = 1320.0
+offset_bottom = 608.0
+mouse_filter = 2
+color = Color(0.321569, 0.317647, 0.329412, 0.85)
+
+[node name="MotherSanctuaryTile" type="ColorRect" parent="FloorPlaceholder"]
+offset_left = 1140.0
+offset_top = 400.0
+offset_right = 1420.0
+offset_bottom = 680.0
+mouse_filter = 2
+color = Color(0.364706, 0.356863, 0.360784, 0.8)
+
+[node name="PlaceholderWalls" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="WallTop" type="CollisionShape2D" parent="PlaceholderWalls"]
+position = Vector2(960, 96)
+shape = SubResource("RectangleShape2D_room_h")
+
+[node name="WallBottom" type="CollisionShape2D" parent="PlaceholderWalls"]
+position = Vector2(960, 992)
+shape = SubResource("RectangleShape2D_room_h")
+
+[node name="WallLeft" type="CollisionShape2D" parent="PlaceholderWalls"]
+position = Vector2(96, 544)
+shape = SubResource("RectangleShape2D_room_v")
+
+[node name="WallRight" type="CollisionShape2D" parent="PlaceholderWalls"]
+position = Vector2(1824, 544)
+shape = SubResource("RectangleShape2D_room_v")
+
+[node name="WallVisuals" type="Node2D" parent="PlaceholderWalls"]
+
+[node name="TopVisual" type="ColorRect" parent="PlaceholderWalls/WallVisuals"]
+offset_left = 64.0
+offset_top = 64.0
+offset_right = 1856.0
+offset_bottom = 128.0
+mouse_filter = 2
+color = Color(0.360784, 0.352941, 0.376471, 1)
+
+[node name="BottomVisual" type="ColorRect" parent="PlaceholderWalls/WallVisuals"]
+offset_left = 64.0
+offset_top = 960.0
+offset_right = 1856.0
+offset_bottom = 1024.0
+mouse_filter = 2
+color = Color(0.360784, 0.352941, 0.376471, 1)
+
+[node name="LeftVisual" type="ColorRect" parent="PlaceholderWalls/WallVisuals"]
+offset_left = 64.0
+offset_top = 64.0
+offset_right = 128.0
+offset_bottom = 1024.0
+mouse_filter = 2
+color = Color(0.360784, 0.352941, 0.376471, 1)
+
+[node name="RightVisual" type="ColorRect" parent="PlaceholderWalls/WallVisuals"]
+offset_left = 1792.0
+offset_top = 64.0
+offset_right = 1856.0
+offset_bottom = 1024.0
+mouse_filter = 2
+color = Color(0.360784, 0.352941, 0.376471, 1)
+
+[node name="GroundLayer" type="TileMapLayer" parent="."]
+scale = Vector2(4, 4)
+tile_set = ExtResource("1_tileset")
+collision_enabled = false
+
+[node name="DecorLayer" type="TileMapLayer" parent="."]
+scale = Vector2(4, 4)
+tile_set = ExtResource("1_tileset")
+collision_enabled = false
+
+[node name="WallsAndObstaclesLayer" type="TileMapLayer" parent="."]
+scale = Vector2(4, 4)
+tile_set = ExtResource("1_tileset")
+
+[node name="TreesLayer" type="TileMapLayer" parent="."]
+z_index = 10
+scale = Vector2(4, 4)
+tile_set = ExtResource("1_tileset")
+
+[node name="EditorGuide" type="Node2D" parent="."]
+script = ExtResource("2_guide")
+
+[node name="SanctuaryBoundsHint" type="ReferenceRect" parent="EditorGuide"]
+offset_left = 128.0
+offset_top = 128.0
+offset_right = 1792.0
+offset_bottom = 960.0
+mouse_filter = 2
+border_color = Color(0.9, 0.86, 0.72, 0.65)
+border_width = 3.0
+editor_only = true
+
+[node name="PlayerStartHint" type="Label" parent="EditorGuide"]
+offset_left = 200.0
+offset_top = 510.0
+offset_right = 360.0
+offset_bottom = 570.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.45, 0.9, 0.55, 0.85)
+theme_override_font_sizes/font_size = 16
+text = "PLAYER START"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MotherHint" type="Label" parent="EditorGuide"]
+offset_left = 1180.0
+offset_top = 510.0
+offset_right = 1380.0
+offset_bottom = 570.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.95, 0.88, 0.72, 0.9)
+theme_override_font_sizes/font_size = 18
+text = "SOSOK IBU"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ExitHint" type="Label" parent="EditorGuide"]
+offset_left = 1560.0
+offset_top = 510.0
+offset_right = 1720.0
+offset_bottom = 570.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.75, 0.82, 1, 0.9)
+theme_override_font_sizes/font_size = 16
+text = "PINTU STAGE 5"
+horizontal_alignment = 1
+vertical_alignment = 1

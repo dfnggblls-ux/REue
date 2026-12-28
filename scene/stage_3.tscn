@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/stage_3.gd" id="1_stage3"]
+[ext_resource type="PackedScene" uid="uid://vm30xv1h74cv" path="res://scene/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scene/giant_hand_boss.tscn" id="3_boss"]
+[ext_resource type="PackedScene" path="res://scene/stage_portal.tscn" id="4_portal"]
+[ext_resource type="PackedScene" path="res://scene/stage_3_map.tscn" id="5_stage3_map"]
+
+[node name="Stage3" type="Node2D"]
+script = ExtResource("1_stage3")
+
+[node name="Background" type="ColorRect" parent="."]
+offset_left = -320.0
+offset_top = -240.0
+offset_right = 2400.0
+offset_bottom = 1440.0
+mouse_filter = 2
+color = Color(0.0509804, 0.0431373, 0.0431373, 1)
+
+[node name="Stage3Map" parent="." instance=ExtResource("5_stage3_map")]
+metadata/_edit_lock_ = true
+
+[node name="AmbiencePlayer" type="AudioStreamPlayer" parent="."]
+volume_db = -10.0
+
+[node name="ExitPortal" parent="." instance=ExtResource("4_portal")]
+position = Vector2(1800, 608)
+target_scene_path = "res://scene/stage_4.tscn"
+portal_color = Color(0.86, 0.62, 0.52, 0.85)
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(280, 580)
+
+[node name="GiantHandBoss" parent="." instance=ExtResource("3_boss")]
+position = Vector2(1360, 608)

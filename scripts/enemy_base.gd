@@ -17,6 +17,15 @@ var is_dead: bool = false
 
 @export var show_placeholder: bool = true
 
+# ========================================
+# GROUND SHADOW SETTINGS
+# ========================================
+
+@export var shadow_enabled: bool = true
+@export var shadow_offset: Vector2 = Vector2(0.0, 44.0)
+@export var shadow_width: float = 52.0
+@export var shadow_color: Color = Color(0.0, 0.0, 0.0, 0.45)
+
 
 # ========================================
 # HIT REACTION SETTINGS
@@ -110,6 +119,7 @@ var attack_state: AttackState = AttackState.NONE
 var attack_time_left: float = 0.0
 var charge_cooldown_left: float = 0.0
 var attack_direction: Vector2 = Vector2.ZERO
+var facing_direction: Vector2 = Vector2.DOWN
 
 # ========================================
 # NODE REFERENCES
@@ -145,6 +155,8 @@ func _ready() -> void:
 		_on_detection_area_exited
 	)
 
+	play_enemy_animation("idle", facing_direction)
+
 	queue_redraw()
 
 
@@ -170,22 +182,26 @@ func _physics_process(delta: float) -> void:
 	if knockback_time_left > 0.0:
 
 		process_knockback(delta)
+		update_enemy_animation()
 		return
 
 	# Hentikan AI ketika hitstun
 	if hitstun_time_left > 0.0:
 
 		velocity = Vector2.ZERO
+		update_enemy_animation()
 		return
 
 	# Jalankan attack state
 	if attack_state != AttackState.NONE:
 
 		process_enemy_attack(delta)
+		update_enemy_animation()
 		return
 
 	# Jalankan enemy movement
 	process_enemy_movement(delta)
+	update_enemy_animation()
 
 # ========================================
 # ENEMY TAKE DAMAGE
@@ -454,6 +470,28 @@ func _draw() -> void:
 					true
 				)
 
+	# BAYANGAN KAKI PIXEL-ART
+	if shadow_enabled:
+		var middle_width: float = maxf(shadow_width, 16.0)
+		var edge_width: float = maxf(middle_width - 16.0, 8.0)
+		var cx: float = shadow_offset.x
+		var cy: float = shadow_offset.y
+		if show_placeholder:
+			cy = 20.0
+
+		draw_rect(
+			Rect2(cx - edge_width * 0.5, cy - 8.0, edge_width, 4.0),
+			shadow_color
+		)
+		draw_rect(
+			Rect2(cx - middle_width * 0.5, cy - 4.0, middle_width, 8.0),
+			shadow_color
+		)
+		draw_rect(
+			Rect2(cx - edge_width * 0.5, cy + 4.0, edge_width, 4.0),
+			shadow_color
+		)
+
 	# Visual sementara
 	if show_placeholder:
 
@@ -468,9 +506,13 @@ func _draw() -> void:
 			body_color
 		)
 
-	# Health bar background
+	# Health bar background (lebih tinggi jika sprite karakter aktif)
+	var health_bar_y: float = -42.0
+	if not show_placeholder:
+		health_bar_y = -66.0
+
 	draw_rect(
-		Rect2(-30, -42, 60, 6),
+		Rect2(-30, health_bar_y, 60, 6),
 		Color("#252525")
 	)
 
@@ -483,7 +525,7 @@ func _draw() -> void:
 
 	# Health bar fill
 	draw_rect(
-		Rect2(-30, -42, 60 * health_ratio, 6),
+		Rect2(-30, health_bar_y, 60 * health_ratio, 6),
 		Color("#C65353")
 	)
 
@@ -700,6 +742,9 @@ func start_enemy_attack(
 			attack_direction * melee_hitbox_offset
 		)
 
+		facing_direction = attack_direction
+		play_enemy_animation("attack", attack_direction, true)
+
 		queue_redraw()
 
 		print(name, " Melee Attack: WINDUP")
@@ -715,6 +760,9 @@ func start_enemy_attack(
 		attack_time_left = maxf(
 			attack_windup_duration, 0.01
 		)
+
+		facing_direction = attack_direction
+		play_enemy_animation("idle", attack_direction)
 
 		queue_redraw()
 
@@ -853,6 +901,9 @@ func start_enemy_charge() -> void:
 		attack_direction * charge_hitbox_offset
 	)
 
+	facing_direction = attack_direction
+	play_enemy_animation("attack", attack_direction, true)
+
 	queue_redraw()
 
 	print(name, " Attack: CHARGE")
@@ -978,3 +1029,70 @@ func check_enemy_attack_hit() -> void:
 		print(name, " ", attack_label, " Hit Player!")
 
 		return
+
+
+# ========================================
+# ENEMY ANIMATION SYSTEM
+# ========================================
+
+func update_enemy_animation() -> void:
+
+	if animated_sprite_2d == null or animated_sprite_2d.sprite_frames == null:
+		return
+
+	if (
+		attack_state == AttackState.MELEE_ACTIVE
+		or attack_state == AttackState.CHARGE
+		or (attack_state == AttackState.WINDUP and current_attack_type == AttackType.MELEE)
+	):
+		return
+
+	if attack_state == AttackState.WINDUP or attack_state == AttackState.RECOVERY:
+		if not attack_direction.is_zero_approx():
+			facing_direction = attack_direction
+		play_enemy_animation("idle", facing_direction)
+		return
+
+	if hitstun_time_left > 0.0 or knockback_time_left > 0.0:
+		play_enemy_animation("idle", facing_direction)
+		return
+
+	if velocity.length_squared() > 1.0:
+		facing_direction = velocity.normalized()
+		play_enemy_animation("run", facing_direction)
+	else:
+		play_enemy_animation("idle", facing_direction)
+
+
+func play_enemy_animation(
+	prefix: String,
+	dir: Vector2,
+	restart: bool = false
+) -> void:
+
+	if animated_sprite_2d == null or animated_sprite_2d.sprite_frames == null:
+		return
+
+	var suffix: String = "down"
+
+	if absf(dir.x) >= absf(dir.y) and not is_zero_approx(dir.x):
+		# Sprite asli menghadap KIRI, jadi flip_h = true saat menghadap KANAN
+		animated_sprite_2d.flip_h = dir.x > 0.0
+		suffix = "left"
+	elif dir.y < 0.0:
+		animated_sprite_2d.flip_h = false
+		suffix = "up"
+	else:
+		animated_sprite_2d.flip_h = false
+		suffix = "down"
+
+	var animation_name: String = prefix + "_" + suffix
+
+	if not animated_sprite_2d.sprite_frames.has_animation(animation_name):
+		return
+
+	if restart:
+		animated_sprite_2d.stop()
+		animated_sprite_2d.play(animation_name)
+	elif animated_sprite_2d.animation != animation_name or not animated_sprite_2d.is_playing():
+		animated_sprite_2d.play(animation_name)
