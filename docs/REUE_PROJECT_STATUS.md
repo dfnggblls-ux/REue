@@ -7,7 +7,7 @@
 
 ## 1. Project overview
 - Name: REue (`config/name="REue"` in `project.godot`)
-- Main scene (`project.godot` line 14): `uid://bb2les2yvudxo` → `res://scene/main.tscn`
+- Main scene (`project.godot` line 14): `res://scene/title_screen.tscn` (updated 2026-12-28 — melancholic Title Screen [`Mulai`, `Pilih Stage`, `Keluar`] → `res://scene/intro_cutscene.tscn` → `stage_1.tscn` .. `stage_5.tscn` → `ending_sequence.tscn`; `main.tscn` kept as combat test sandbox)
 - Genre: 2D top-down pixel-art narrative RPG.
 - Combat direction: real-time hack-and-slash, with directional movement, combo attacks, dodge/dash, enemy telegraphs, hit reactions, knockback, and boss encounters.
 - **Team & roles (updated 2026-12-23):**
@@ -28,51 +28,63 @@ Docs (`docs/`):
 Resources (`resources/`):
 - `reue_tileset.tres` (updated 2026-12-23 — cleaned from 5,322 to 1,722 lines by removing broken out-of-bounds `sources/3` and unused `sources/10`; retains `walls_floor.png`, `decorative_cracks_floor.png`, `decorative_cracks_walls.png`, `doors_lever_chest_animation.png`, `grass.png`, `plains.png`, and `Objects.png` [`sources/11`] with trunk-only collision polygons on big trees and solid collision on bushes/stumps/rocks).
 
-Scripts (`scripts/` — 23 `.gd` files):
+Scripts (`scripts/` — 29 `.gd` files):
 - `boss_projectile.gd` (Stage 2 Hermit Crab Boss eye-orb projectile)
-- `bottle_projectile.gd` (added 2026-12-28 — Stage 3 Giant Hand Boss spinning/shattering bottle projectile)
+- `bottle_projectile.gd` (added 2026-12-28 — Stage 3 Giant Hand Boss & Stage 5 Father Boss spinning/shattering bottle projectile)
 - `camera.gd` (`uid://dayerctnrp3s8`)
 - `chaos_overlay.gd` (added 2026-12-28 — Stage 4 psycho crimson heartbeat pulse, edge vignette, and subtle static glitch overlay)
 - `damage_popup.gd` (`uid://lwrve5b26ofu`)
 - `damage_tester.gd` (`uid://bfdx4bcu87wx1`)
 - `editor_guide.gd` (auto-hides map editor reference labels when running the game)
-- `enemy_base.gd` (`uid://ck0hrt03vs3l`) — directional animations + pixel ground shadow
+- `ending_sequence.gd` (added 2026-12-28 — 5-beat playable ending sequence: Glowing Door → Father's Bedroom Recap → Adult Yuza Waking Numb → Knife on Drawer → Open Light Ending → `REue` title + Replay Stage 1, with `slide_textures` Inspector slots for future pixel-art cutscenes)
+- `enemy_base.gd` (`uid://ck0hrt03vs3l`) — directional animations, pixel ground shadow, and `enemy_defeated` signal
 - `enemy_hurtbox.gd` (`uid://dckjhm7yry0qw`)
+- `father_boss.gd` (added 2026-12-28 — Stage 5 Final Boss AI: `520 HP`, 2 phases, `HEAVY_CLEAVE`, `RAGE_CHARGE`, `SHATTER_RING`, `VoiceSFXPlayer` audio slot, Boss HUD)
 - `giant_hand_boss.gd` (added 2026-12-28 — Stage 3 Giant Hand Boss AI: Bottle Throw, Palm Slap Sweep, Fist Crush Combo + distorted noise ripples & audio slot + Boss HUD)
 - `hermit_crab_boss.gd` (Stage 2 Giant Hermit Crab Boss AI)
 - `hitstop_manager.gd` (`uid://dcrpa5edjayv6`)
+- `intro_cutscene.gd` (added 2026-12-28 — autonomous top-down pixel RPG Intro Cutscene: Yuza walks home at dusk, opens door, enters rented room, gets in bed, lights dim into sleep → `REue` title → `stage_1.tscn`, skippable with `Esc` / `Space`)
 - `isolated_child_npc.gd` (Stage 1 silent child NPC)
 - `mother_figure.gd` (added 2026-12-28 — Stage 4 silent non-fighting Mother figure; triggers chaos on proximity/hit, takes damage without fighting back, unlocks Stage 5 exit upon death)
-- `player.gd` (`uid://43cnlf43tu5f`) — includes Dash-Cancel & pixel ground shadow
+- `player.gd` (`uid://43cnlf43tu5f`) — includes Dash-Cancel, pixel ground shadow, and `cutscene_mode` hook (`set_cutscene_mode`, `set_cutscene_pose`)
 - `player_hurtbox.gd` (`uid://dyrimeyahmve`)
 - `stage_1.gd` (Stage 1 camera limits & ambience)
 - `stage_2.gd` (Stage 2 corridor camera limits, ambience, boss-locked exit)
 - `stage_3.gd` (added 2026-12-28 — Stage 3 home camera limits, ambience, boss-locked exit)
 - `stage_4.gd` (added 2026-12-28 — Stage 4 Calm → Psycho Heartbeat Chaos [accelerating lub-dub pulse, camera zoom throb, crimson modulate] → Cold Silence Aftermath & Mother-locked exit)
+- `stage_5.gd` (added 2026-12-28 — Stage 5 Father Final Boss camera limits, Phase 2 mood shift, boss music/aftermath audio slots, and Boss-locked Glowing Door with light beam)
 - `stage_portal.gd` (reusable stage exit portal with black fade)
+- `story_cutscene_overlay.gd` (added 2026-12-28 — reusable post-boss image + text slide cutscene overlay with Inspector `Slide Images` & `Slide Texts` slots, locks player during playback, and unlocks exit portal upon completion)
+- `title_screen.gd` (added 2026-12-28 — melancholic Title Screen with glowing ajar doorway + floating dust motes, `Mulai`, toggleable `Pilih Stage` menu, `Keluar`, controls bar, custom artwork slot, and music/SFX slots)
 - `training_dummy.gd` (`uid://cypddqmp41mbw`)
 - `warp_portal.gd` (paired intra-stage teleport portal)
 - **Verified absent:** No `PlayerStats.gd` or `player_stats.gd` exists anywhere in `D:\r-eue`.
 
-Scenes (`scene/` — 22 `.tscn` files):
+Scenes (`scene/` — 30 `.tscn` files):
 - `boss_projectile.tscn`
 - `bottle_projectile.tscn` (added 2026-12-28)
 - `damage_popup.tscn` (`uid://c3f3kgu3ooiad`)
 - `damage_tester.tscn` (`uid://cf44ws8xgirtp`)
+- `ending_sequence.tscn` (added 2026-12-28 — full 5-beat open ending sequence + Replay to `stage_1.tscn`)
+- `father_boss.tscn` (added 2026-12-28 — Stage 5 Final Boss: Father)
 - `giant_hand_boss.tscn` (added 2026-12-28 — Stage 3 Giant Hand Boss)
 - `hermit_crab_boss.tscn` (Stage 2 Giant Hermit Crab Boss)
+- `intro_cutscene.tscn` + `intro_map.tscn` (added 2026-12-28 — autonomous top-down Intro Cutscene + dedicated Kinar map scene locked at `(0,0)` → auto-transitions into `stage_1.tscn`)
 - `isolated_child_npc.tscn`
-- `main.tscn` (`uid://bb2les2yvudxo`) — combat test sandbox (still `run/main_scene` for now)
+- `main.tscn` (`uid://bb2les2yvudxo`) — combat test sandbox (no longer `run/main_scene`)
 - `mother_figure.tscn` (added 2026-12-28 — Stage 4 non-fighting Mother figure)
 - `player.tscn` (`uid://vm30xv1h74cv`)
-- `stage_1.tscn` + `stage_1_map.tscn` (9-room Stage 1 blueprint map, locked at `(0,0)`)
-- `stage_2.tscn` + `stage_2_map.tscn` (extracted dedicated Stage 2 corridor map scene for Kinar on 2026-12-28, locked at `(0,0)`; `ExitPortal` wired to `res://scene/stage_3.tscn`)
-- `stage_3.tscn` + `stage_3_map.tscn` (added 2026-12-28 — messy childhood home arena + `GiantHandBoss` + dedicated map scene for Kinar locked at `(0,0)`; `ExitPortal` wired to `res://scene/stage_4.tscn`; pending `F6` test)
-- `stage_4.tscn` + `stage_4_map.tscn` (added 2026-12-28 — calm sanctuary turning abruptly chaotic with psycho heartbeat screen pulse & non-fighting `MotherFigure` + dedicated map scene for Kinar locked at `(0,0)`; pending `F6` test)
-- `stage_portal.tscn` (added 2026-12-23 — reusable portal with `InteractionArea`, `[E]` label, placeholder glowing door, and `TransitionLayer/FadeRect`).
-- `warp_portal.tscn` (added 2026-12-23 — reusable paired intra-stage teleport portal).
-- `toy_airplane.tscn` (`uid://duimixmtx4ya4`) — **instanced by `main.tscn` and `stage_1.tscn`**; `charge_enabled` is default (`true`), `show_placeholder = false`, and `AnimatedSprite2D` (`scale = (4, 4)`, `position = (0, -12)`) now has 9 complete 6-frame `32×32` directional animations (`idle/run/attack` × `left/up/down`, flipping horizontally for right) built from `enemyidle.png`, `runningenemy.png`, and `attackenemy.png` (2026-12-28, pending `F6` runtime check).
+- `stage_1.tscn` + `stage_1_map.tscn` (9-room Stage 1 blueprint map, locked at `(0,0)`; `ExitPortal` → `stage_2.tscn`)
+- `stage_2.tscn` + `stage_2_map.tscn` (Stage 2 corridor map scene for Kinar, locked at `(0,0)`; `ExitPortal` → `stage_3.tscn`)
+- `stage_3.tscn` + `stage_3_map.tscn` (Stage 3 messy childhood home arena + `GiantHandBoss` + map scene for Kinar locked at `(0,0)`; `ExitPortal` → `stage_4.tscn`)
+- `stage_4.tscn` + `stage_4_map.tscn` (Stage 4 calm sanctuary → psycho heartbeat chaos + non-fighting `MotherFigure` + map scene for Kinar locked at `(0,0)`; `ExitPortal` → `stage_5.tscn`)
+- `stage_5.tscn` + `stage_5_map.tscn` (Stage 5 final confrontation hall + `FatherBoss` + map scene for Kinar locked at `(0,0)`; `GlowingDoorPortal` → `ending_sequence.tscn`)
+- `stage_portal.tscn`
+- `story_cutscene_overlay.tscn` (added 2026-12-28 — reusable post-boss image + text cutscene overlay instanced as `PostBossCutscene` in `stage_1.tscn`–`stage_5.tscn`)
+- `title_screen.tscn` (added 2026-12-28 — current `run/main_scene`; Menu Judul `REue` leading into `intro_cutscene.tscn`)
+- `toy_airplane.tscn` (`uid://duimixmtx4ya4`)
 - `training_dummy.tscn` (`uid://0dobki1gsmqw`)
+- `warp_portal.tscn`
 
 Assets (`assets/`):
 - `assets/audio/` (6 audio files)
@@ -158,9 +170,11 @@ Developer ran `main.tscn` (`F5`) in `Godot 4.7.1.stable` and shared a screenshot
 - `DamageTester` (`damage_tester.tscn`): Layer 0 / Mask 8.
 
 ## 7. Remaining risks & recommended next order of work
-- **Current Strategy (confirmed 2026-12-28 & codified in `AGENTS.md` via `/learn`):** Build all 5 stages end-to-end first (each with its own dedicated `stage_X_map.tscn` locked at `(0,0)` for Kinar), then polish visuals & details across all stages together.
-1. **Stage 2 Dedicated Map, Stage 3 (`GiantHandBoss`), & Stage 4 (`MotherFigure` + Psycho Heartbeat Chaos) — IMPLEMENTED (2026-12-28), NEEDS `F6` TEST:**
-   - Stage 2 → Stage 3 → Stage 4 portals are now chained (`stage_2.tscn` → `stage_3.tscn` → `stage_4.tscn`).
-   - Stage 4 starts calm and quiet, abruptly triggers a psycho accelerating *lub-dub* heartbeat pulse (crimson screen vignette, glitch lines, camera zoom throb, darkening crimson modulate, `ChaosAmbiencePlayer` & `HeartbeatPlayer` audio slots) when Yuza approaches or strikes `MotherFigure`. Mother does not fight back or speak (`200 HP`); defeating her snaps the room into cold grey silence and unlocks the Stage 5 exit portal.
-2. **Next recommended step (after Stage 4 `F6` test):**
-   - **Stage 5 (Father Final Boss) + Glowing Door / Bedroom Recap / Open Ending** with dedicated `stage_5_map.tscn` locked at `(0,0)` + connect Stage 4's `ExitPortal` to `res://scene/stage_5.tscn`.
+- **Current Strategy (confirmed 2026-12-28 & codified in `AGENTS.md` via `/learn`):** Build all 5 stages + ending end-to-end first (each with its own dedicated `stage_X_map.tscn` locked at `(0,0)` for Kinar), then polish visuals, sprites, audio, UI, and intro/title menu together.
+1. **FULL PLAYABLE GAME FLOW (`Title Screen → Intro Cutscene → Stage 1 → Stage 2 → Stage 3 → Stage 4 → Stage 5 → Ending`) — IMPLEMENTED (2026-12-28), NEEDS FULL `F5` PLAYTEST:**
+   - `run/main_scene` in `project.godot` now boots into `res://scene/title_screen.tscn` (`Mulai` → `intro_cutscene.tscn` → `stage_1.tscn`, plus `Pilih Stage` overlay for fast playtesting and `Keluar`).
+   - Every playable area (`intro_map`, `stage_1_map`–`stage_5_map`) has its own locked map scene for Kinar.
+2. **Next recommended phase (Polish & Asset Integration — after full `F5` playtest):**
+   - Optional Pause Menu (`Esc`) during Stages 1–5 + "Kembali ke Menu" button on Ending screen.
+   - Balance/feel tuning across Stages 1–5 based on developer playtest.
+   - Integrate Kinar's painted maps across `intro_map.tscn` and `stage_1_map.tscn`–`stage_5_map.tscn`, Dafkha's custom boss/NPC/Mother/Father sprites, and audio/ambience/SFX.

@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" path="res://scene/giant_hand_boss.tscn" id="3_boss"]
 [ext_resource type="PackedScene" path="res://scene/stage_portal.tscn" id="4_portal"]
 [ext_resource type="PackedScene" path="res://scene/stage_3_map.tscn" id="5_stage3_map"]
+[ext_resource type="PackedScene" path="res://scene/story_cutscene_overlay.tscn" id="6_cutscene"]
 
 [node name="Stage3" type="Node2D"]
 script = ExtResource("1_stage3")
@@ -33,3 +34,7 @@ position = Vector2(280, 580)
 
 [node name="GiantHandBoss" parent="." instance=ExtResource("3_boss")]
 position = Vector2(1360, 608)
+
+[node name="PostBossCutscene" parent="." instance=ExtResource("6_cutscene")]
+cutscene_title = "Stage 3 — Rumah yang Pecah"
+slide_texts = PackedStringArray("Tangan raksasa itu berhenti menghantam. Pecahan botol dan bentakan kabur mereda.", "Bau rumah lama yang pengap masih tertinggal di belakang pintu berikutnya.")

@@ -13,6 +13,7 @@ const SPEED = 300.0
 var last_direction: Vector2 = Vector2.RIGHT
 var is_attacking: bool = false
 var hitbox_active: bool = false
+@export var cutscene_mode: bool = false
 
 
 # ========================================
@@ -157,6 +158,7 @@ var afterimage_time_left: float = 0.0
 @onready var dash_sfx: AudioStreamPlayer = $DashSFX
 @onready var player_hurt_sfx: AudioStreamPlayer = $PlayerHurtSFX
 
+@onready var player_hud: CanvasLayer = $PlayerHUD
 @onready var health_bar: ProgressBar = $PlayerHUD/HealthBar
 @onready var health_text: Label = $PlayerHUD/HealthText
 
@@ -214,8 +216,34 @@ func _ready() -> void:
 	# GROUND SHADOW
 	queue_redraw()
 
+	if cutscene_mode:
+		set_cutscene_mode(true)
+
+
+func set_cutscene_mode(enabled: bool) -> void:
+	cutscene_mode = enabled
+	if player_hud != null:
+		player_hud.visible = not enabled
+	if enabled:
+		velocity = Vector2.ZERO
+		set_hitbox_active(false)
+		animated_sprite_2d.speed_scale = 1.0
+	else:
+		animated_sprite_2d.speed_scale = 1.0
+
+
+func set_cutscene_pose(dir: Vector2, walking: bool, anim_speed: float = 0.72) -> void:
+	if not dir.is_zero_approx():
+		last_direction = dir.normalized()
+	animated_sprite_2d.speed_scale = anim_speed if walking else 1.0
+	play_animation("run" if walking else "idle", last_direction)
+
 
 func _physics_process(delta: float) -> void:
+
+	if cutscene_mode:
+		velocity = Vector2.ZERO
+		return
 
 	# PLAYER DEATH
 	if is_dead:

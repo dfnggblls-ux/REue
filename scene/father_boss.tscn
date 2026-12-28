@@ -1,0 +1,96 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/father_boss.gd" id="1_father"]
+[ext_resource type="Script" path="res://scripts/enemy_hurtbox.gd" id="2_hurtbox"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(56, 36)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurtbox"]
+size = Vector2(76, 108)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_detect"]
+radius = 520.0
+
+[node name="FatherBoss" type="CharacterBody2D"]
+collision_layer = 16
+motion_mode = 1
+script = ExtResource("1_father")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 34)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="EnemyHurtbox" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("2_hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyHurtbox"]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_hurtbox")
+
+[node name="DetectionArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 8
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea"]
+shape = SubResource("CircleShape2D_detect")
+
+[node name="VoiceSFXPlayer" type="AudioStreamPlayer" parent="."]
+volume_db = -5.0
+
+[node name="BossHUD" type="CanvasLayer" parent="."]
+layer = 20
+
+[node name="BossBarRoot" type="Control" parent="BossHUD"]
+layout_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -280.0
+offset_top = -92.0
+offset_right = 280.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="NameLabel" type="Label" parent="BossHUD/BossBarRoot"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 560.0
+offset_bottom = 26.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.95, 0.88, 0.84, 0.96)
+theme_override_font_sizes/font_size = 18
+text = "FATHER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HPBar" type="ProgressBar" parent="BossHUD/BossBarRoot"]
+offset_left = 0.0
+offset_top = 30.0
+offset_right = 560.0
+offset_bottom = 48.0
+mouse_filter = 2
+max_value = 520.0
+value = 520.0
+show_percentage = false
+
+[node name="StatusLabel" type="Label" parent="BossHUD/BossBarRoot"]
+offset_left = 0.0
+offset_top = 50.0
+offset_right = 560.0
+offset_bottom = 72.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.96, 0.52, 0.42, 0.95)
+theme_override_font_sizes/font_size = 13
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1

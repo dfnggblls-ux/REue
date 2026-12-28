@@ -232,7 +232,11 @@ func _on_mother_defeated() -> void:
 		zoom_tween.set_ease(Tween.EASE_OUT)
 		zoom_tween.tween_property(player_camera, "zoom", Vector2.ONE, 0.55)
 
-	if exit_portal != null:
+	var post_cutscene: Node = get_node_or_null("PostBossCutscene")
+	var player_node: Node = get_node_or_null("Player")
+	if post_cutscene != null and post_cutscene.has_method("play_then_unlock_portal"):
+		post_cutscene.call("play_then_unlock_portal", player_node, exit_portal)
+	elif exit_portal != null:
 		exit_portal.visible = true
 		exit_portal.process_mode = Node.PROCESS_MODE_INHERIT
 		print("Stage 4: Silence returns. Exit Portal UNLOCKED!")

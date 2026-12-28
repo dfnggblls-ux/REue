@@ -1,0 +1,192 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/story_cutscene_overlay.gd" id="1_story"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_frame"]
+bg_color = Color(0.055, 0.055, 0.072, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.32, 0.32, 0.38, 0.85)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_caption"]
+bg_color = Color(0.045, 0.045, 0.058, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.36, 0.35, 0.4, 0.78)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[node name="StoryCutsceneOverlay" type="CanvasLayer"]
+layer = 60
+script = ExtResource("1_story")
+
+[node name="CutsceneRoot" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Backdrop" type="ColorRect" parent="CutsceneRoot"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.025, 0.025, 0.032, 0.98)
+
+[node name="StageTagLabel" type="Label" parent="CutsceneRoot"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 14.0
+offset_bottom = 42.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.76, 0.75, 0.72, 0.85)
+theme_override_font_sizes/font_size = 15
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ArtworkFrame" type="Control" parent="CutsceneRoot"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 72.0
+offset_top = 48.0
+offset_right = -72.0
+offset_bottom = -172.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PlaceholderBox" type="PanelContainer" parent="CutsceneRoot/ArtworkFrame"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_frame")
+
+[node name="PlaceholderLabel" type="Label" parent="CutsceneRoot/ArtworkFrame/PlaceholderBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.56, 0.58, 0.64, 0.85)
+theme_override_font_sizes/font_size = 16
+text = "Slot Gambar Slide"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ArtworkRect" type="TextureRect" parent="CutsceneRoot/ArtworkFrame"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CaptionPanel" type="PanelContainer" parent="CutsceneRoot"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 72.0
+offset_top = -156.0
+offset_right = -72.0
+offset_bottom = -48.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_caption")
+
+[node name="Margin" type="MarginContainer" parent="CutsceneRoot/CaptionPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_bottom = 12
+
+[node name="CaptionLabel" type="Label" parent="CutsceneRoot/CaptionPanel/Margin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.93, 0.91, 0.88, 0.96)
+theme_override_font_sizes/font_size = 18
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="PageLabel" type="Label" parent="CutsceneRoot"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 76.0
+offset_top = -38.0
+offset_right = 180.0
+offset_bottom = -12.0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.62, 0.64, 0.7, 0.82)
+theme_override_font_sizes/font_size = 13
+text = "1 / 2"
+vertical_alignment = 1
+
+[node name="HintLabel" type="Label" parent="CutsceneRoot"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -460.0
+offset_top = -38.0
+offset_right = -76.0
+offset_bottom = -12.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.68, 0.7, 0.75, 0.86)
+theme_override_font_sizes/font_size = 13
+text = "[E] / Spasi / Klik Kiri untuk lanjut"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="FadeRect" type="ColorRect" parent="CutsceneRoot"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+
+[node name="CutsceneMusicPlayer" type="AudioStreamPlayer" parent="."]
+volume_db = -10.0
+
+[node name="SlideSFXPlayer" type="AudioStreamPlayer" parent="."]
+volume_db = -10.0

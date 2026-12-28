@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" path="res://scene/hermit_crab_boss.tscn" id="3_boss"]
 [ext_resource type="PackedScene" path="res://scene/stage_portal.tscn" id="4_portal"]
 [ext_resource type="PackedScene" path="res://scene/stage_2_map.tscn" id="5_stage2_map"]
+[ext_resource type="PackedScene" path="res://scene/story_cutscene_overlay.tscn" id="6_cutscene"]
 
 [node name="Stage2" type="Node2D"]
 script = ExtResource("1_stage2")
@@ -33,3 +34,7 @@ position = Vector2(280, 380)
 
 [node name="HermitCrabBoss" parent="." instance=ExtResource("3_boss")]
 position = Vector2(1980, 400)
+
+[node name="PostBossCutscene" parent="." instance=ExtResource("6_cutscene")]
+cutscene_title = "Stage 2 — Tatapan dan Tempat Baru"
+slide_texts = PackedStringArray("Cangkang itu retak. Puluhan mata yang menatap Yuza perlahan menutup.", "Tapi ingatan berpindah dari satu rumah ke rumah lain tetap meninggalkan rasa asing.")

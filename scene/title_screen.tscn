@@ -1,0 +1,244 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/title_screen.gd" id="1_title"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_normal"]
+bg_color = Color(0.0941176, 0.0980392, 0.12549, 0.82)
+border_width_left = 2
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.38, 0.39, 0.46, 0.65)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_hover"]
+bg_color = Color(0.168627, 0.164706, 0.2, 0.94)
+border_width_left = 3
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.95, 0.9, 0.78, 0.9)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_pressed"]
+bg_color = Color(0.24, 0.21, 0.24, 0.98)
+border_width_left = 3
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.96, 0.86, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.054902, 0.0588235, 0.0784314, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.42, 0.42, 0.48, 0.75)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="TitleScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_title")
+
+[node name="BackgroundArt" type="TextureRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="AnimatedBackground" type="AnimatedSprite2D" parent="."]
+visible = false
+position = Vector2(576, 324)
+
+[node name="MenuLayout" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 96.0
+offset_top = -170.0
+offset_right = 456.0
+offset_bottom = 170.0
+grow_vertical = 2
+theme_override_constants/separation = 16
+
+[node name="TitleLogoRect" type="TextureRect" parent="MenuLayout"]
+visible = false
+custom_minimum_size = Vector2(0, 96)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleLabel" type="Label" parent="MenuLayout"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.94, 0.9, 1)
+theme_override_font_sizes/font_size = 64
+text = "REue"
+
+[node name="SubtitleLabel" type="Label" parent="MenuLayout"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.68, 0.69, 0.74, 0.85)
+theme_override_font_sizes/font_size = 15
+text = "Mimpi yang sama. Malam yang sama."
+
+[node name="Spacer" type="Control" parent="MenuLayout"]
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="MainButtons" type="VBoxContainer" parent="MenuLayout"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="StartButton" type="Button" parent="MenuLayout/MainButtons"]
+custom_minimum_size = Vector2(240, 44)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_color = Color(0.92, 0.91, 0.88, 1)
+theme_override_colors/font_hover_color = Color(1, 0.97, 0.88, 1)
+theme_override_colors/font_focus_color = Color(1, 0.97, 0.88, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_hover")
+text = "Mulai"
+
+[node name="StageSelectButton" type="Button" parent="MenuLayout/MainButtons"]
+custom_minimum_size = Vector2(240, 44)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_color = Color(0.86, 0.86, 0.88, 0.95)
+theme_override_colors/font_hover_color = Color(1, 0.97, 0.88, 1)
+theme_override_colors/font_focus_color = Color(1, 0.97, 0.88, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_hover")
+text = "Pilih Stage"
+
+[node name="QuitButton" type="Button" parent="MenuLayout/MainButtons"]
+custom_minimum_size = Vector2(240, 44)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_color = Color(0.76, 0.74, 0.76, 0.92)
+theme_override_colors/font_hover_color = Color(0.96, 0.72, 0.72, 1)
+theme_override_colors/font_focus_color = Color(0.96, 0.72, 0.72, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_hover")
+text = "Keluar"
+
+[node name="StageSelectOverlay" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -180.0
+offset_top = -205.0
+offset_right = 180.0
+offset_bottom = 205.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Margin" type="MarginContainer" parent="StageSelectOverlay"]
+layout_mode = 2
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_bottom = 18
+
+[node name="StageVBox" type="VBoxContainer" parent="StageSelectOverlay/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="StageHeader" type="Label" parent="StageSelectOverlay/Margin/StageVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94, 0.92, 0.88, 0.95)
+theme_override_font_sizes/font_size = 18
+text = "Pilih Stage"
+horizontal_alignment = 1
+
+[node name="StageButtons" type="VBoxContainer" parent="StageSelectOverlay/Margin/StageVBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="BackButton" type="Button" parent="StageSelectOverlay/Margin/StageVBox"]
+custom_minimum_size = Vector2(300, 38)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.84, 0.84, 0.88, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_hover")
+text = "Kembali"
+
+[node name="ControlsHint" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -38.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.58, 0.6, 0.66, 0.78)
+theme_override_font_sizes/font_size = 13
+text = "WASD / Panah: Gerak   •   Klik Kiri / Spasi: Serang   •   K / Klik Kanan: Dash   •   E: Interaksi"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FadeRect" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="MenuMusicPlayer" type="AudioStreamPlayer" parent="."]
+volume_db = -10.0
+
+[node name="HoverSFXPlayer" type="AudioStreamPlayer" parent="."]
+volume_db = -12.0
+
+[node name="SelectSFXPlayer" type="AudioStreamPlayer" parent="."]
+volume_db = -8.0

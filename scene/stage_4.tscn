@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" path="res://scene/stage_portal.tscn" id="4_portal"]
 [ext_resource type="PackedScene" path="res://scene/stage_4_map.tscn" id="5_stage4_map"]
 [ext_resource type="Script" path="res://scripts/chaos_overlay.gd" id="6_chaos_overlay"]
+[ext_resource type="PackedScene" path="res://scene/story_cutscene_overlay.tscn" id="7_cutscene"]
 
 [node name="Stage4" type="Node2D"]
 script = ExtResource("1_stage4")
@@ -49,6 +50,7 @@ volume_db = -4.0
 
 [node name="ExitPortal" parent="." instance=ExtResource("4_portal")]
 position = Vector2(1640, 540)
+target_scene_path = "res://scene/stage_5.tscn"
 portal_color = Color(0.82, 0.84, 0.9, 0.85)
 
 [node name="Player" parent="." instance=ExtResource("2_player")]
@@ -56,3 +58,8 @@ position = Vector2(280, 520)
 
 [node name="MotherFigure" parent="." instance=ExtResource("3_mother")]
 position = Vector2(1280, 540)
+
+[node name="PostBossCutscene" parent="." instance=ExtResource("7_cutscene")]
+cutscene_title = "Stage 4 — Nama yang Tidak Pernah Dikenal"
+slide_texts = PackedStringArray("Sosok yang tidak pernah Yuza kenal itu hilang dalam diam. Tidak ada pelukan, tidak ada jawaban.", "Hanya rasa bersalah yang ditanamkan bertahun-tahun, dan dingin yang tersisa setelahnya.")
+hold_before_open = 1.05

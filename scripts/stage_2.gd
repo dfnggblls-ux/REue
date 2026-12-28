@@ -16,8 +16,10 @@ extends Node2D
 # NODE REFERENCES
 # ========================================
 
+@onready var player_node: Node = get_node_or_null("Player")
 @onready var boss: Node = get_node_or_null("HermitCrabBoss")
 @onready var exit_portal: Node2D = get_node_or_null("ExitPortal") as Node2D
+@onready var post_cutscene: Node = get_node_or_null("PostBossCutscene")
 
 
 # ========================================
@@ -63,9 +65,9 @@ func setup_boss_exit_lock() -> void:
 
 
 func _on_boss_defeated() -> void:
-	if exit_portal == null:
-		return
-
-	exit_portal.visible = true
-	exit_portal.process_mode = Node.PROCESS_MODE_INHERIT
-	print("Stage 2: Exit Portal UNLOCKED!")
+	if post_cutscene != null and post_cutscene.has_method("play_then_unlock_portal"):
+		post_cutscene.call("play_then_unlock_portal", player_node, exit_portal)
+	elif exit_portal != null:
+		exit_portal.visible = true
+		exit_portal.process_mode = Node.PROCESS_MODE_INHERIT
+		print("Stage 2: Exit Portal UNLOCKED!")

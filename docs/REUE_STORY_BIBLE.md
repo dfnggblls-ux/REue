@@ -50,6 +50,9 @@ At 13, Yuza is extremely hungry and takes a sausage from the refrigerator despit
 - Final boss: Yuza's father.
 - This confrontation represents the traumatic past and the killing of his father.
 
+## Post-stage / post-boss cutscenes (added 2026-12-28 per developer update)
+- After defeating each stage's boss / clearing the stage (Stages 1–5), Yuza receives a multi-slide illustrated cutscene (custom pixel-art images + minimal psychological narrative text) before the exit portal opens to the next stage (or before the Glowing Door opens into the Ending in Stage 5).
+
 ## Ending
 After all five stages, Yuza is guided through an opened glowing door into his father's bedroom. He sees a vision/recap of his story with his father and the killing.
 

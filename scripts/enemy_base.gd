@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+signal enemy_defeated
+
 
 # ========================================
 # ENEMY HEALTH SETTINGS
@@ -389,6 +391,8 @@ func die() -> void:
 	knockback_time_left = 0.0
 
 	print(name, " Defeated!")
+
+	enemy_defeated.emit()
 
 	queue_free()
 

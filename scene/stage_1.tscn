@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" path="res://scene/stage_portal.tscn" id="5_portal"]
 [ext_resource type="PackedScene" uid="uid://jgjp2sc27mvy" path="res://scene/stage_1_map.tscn" id="6_stage1_map"]
 [ext_resource type="PackedScene" path="res://scene/warp_portal.tscn" id="7_warp"]
+[ext_resource type="PackedScene" path="res://scene/story_cutscene_overlay.tscn" id="8_cutscene"]
 
 [node name="Stage1" type="Node2D" unique_id=697251481]
 script = ExtResource("1_stage1")
@@ -118,3 +119,7 @@ max_health = 150
 chase_speed = 185.0
 melee_damage = 15
 charge_damage = 25
+
+[node name="PostBossCutscene" parent="." instance=ExtResource("8_cutscene")]
+cutscene_title = "Stage 1 — Masa Kecil yang Sunyi"
+slide_texts = PackedStringArray("Mainan itu jatuh terdiam. Tidak ada tepuk tangan, tidak ada siapa-siapa.", "Dari jauh, langkah kaki kecil tetap bermain sendiri seperti tidak pernah mendengar Yuza.")

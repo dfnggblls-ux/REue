@@ -199,6 +199,56 @@ This entry records the state described in the user's conversation. It is not an 
 - **Validation actually performed:** Static check confirming explicit typing across `mother_figure.gd`, `chaos_overlay.gd`, and `stage_4.gd` (zero `:=` matches), exact node paths matching `stage_4.tscn` / `mother_figure.tscn`, collision layers matching Player (`AttackHitbox` Mask 4 → `EnemyHurtbox` Layer 4; `PlayerHurtbox` Layer 8 → `ProximityArea` Mask 8), and verified total counts (`23` scripts, `22` scenes). Godot runtime `F6` test not run via CLI; manual verification steps provided to developer.
 - **Remaining known issues:** Needs manual `Reload Current Project` + `F6` test in Godot on `stage_4.tscn`. Stage 4 `ExitPortal` `target_scene_path` is empty until Stage 5 is created.
 
+## 2026-12-28 — Build Stage 5 (Father Final Boss + Glowing Door) & Open Ending Sequence (Full 5-Stage Skeleton Complete)
+- **Goal:** Complete the playable end-to-end skeleton of REue by building Stage 5 (`FatherBoss`, `stage_5_map.tscn`, `stage_5.tscn`, `stage_5.gd`), connecting Stage 4's exit portal to Stage 5, and creating the 5-beat open ending sequence (`ending_sequence.tscn`, `ending_sequence.gd`).
+- **Files changed:**
+  - Created: `scene/father_boss.tscn`, `scripts/father_boss.gd`, `scene/stage_5_map.tscn`, `scene/stage_5.tscn`, `scripts/stage_5.gd`, `scene/ending_sequence.tscn`, `scripts/ending_sequence.gd`.
+  - Modified: `scene/stage_4.tscn` (`ExitPortal` wired to `res://scene/stage_5.tscn`), `docs/REUE_PROJECT_STATUS.md`, `docs/REUE_CHANGELOG.md`.
+- **Summary of implementation:**
+  - `FatherBoss` (`520 HP`, `knockback_resistance = 0.85`, 2 phases shifting at `<= 50%` HP, `BossHUD`, `VoiceSFXPlayer` slot, pixel shadow, `AnimatedSprite2D` ready for custom art) uses 3 distinct final-boss patterns:
+    1. `HEAVY_CLEAVE`: lunging forward cleave (`25` dmg; Phase 2: 2-hit follow-up cleave).
+    2. `RAGE_CHARGE`: fast telegraphed corridor rush + end impact (`25` dmg; Phase 2: 2 chained rushes).
+    3. `SHATTER_RING`: close shockwave (`20` dmg) + radial burst of `6` (Phase 2: `8`) spinning `bottle_projectile.tscn` shards (`15` dmg each).
+  - `stage_5_map.tscn` (`1856×960` hall bounds, 4 `TileMapLayer`s + `EditorGuide`) instanced and locked at `(0, 0)` inside `stage_5.tscn`.
+  - `stage_5.gd` shifts `StageModulate` darker on Phase 2, manages `BossMusicPlayer` and `AftermathAmbiencePlayer` audio slots, and unlocks `GlowingDoorPortal` (with warm glowing door aura & floor light beam) pointing to `res://scene/ending_sequence.tscn` once Father is defeated.
+  - `ending_sequence.tscn` + `ending_sequence.gd` implements the 5-beat open ending faithful to `REUE_STORY_BIBLE.md` (Glowing Door into Father's Bedroom → Memory Recap → Adult Yuza Waking Numb → Knife on Drawer → Light Through Slightly Open Door [deliberately unresolved] → `REue` title screen with Replay button to `stage_1.tscn`), with `slide_textures` Inspector array for future custom cutscene illustrations.
+- **Validation actually performed:** Static check verifying `26` scripts and `26` scenes, zero `:=` statements in `father_boss.gd`, `stage_5.gd`, and `ending_sequence.gd`, verified `metadata/_edit_lock_ = true` across all 5 stage scenes (`stage_1`–`stage_5`), and verified full portal chain (`stage_1 → stage_2 → stage_3 → stage_4 → stage_5 → ending_sequence → stage_1`). Godot runtime `F6` playtest pending developer check.
+- **Remaining known issues:** Needs full manual playtest in Godot (`F6` on Stages 3, 4, 5, Ending, and full chain from Stage 1). Ready to enter the polish phase (maps with Kinar, custom sprites, audio, title/intro screen, balance tuning).
+
+## 2026-12-28 — Build Autonomous Top-Down Intro Cutscene & Switch Main Scene (`F5` → Intro → Stage 1)
+- **Goal:** Create a pixel top-down RPG intro cutscene where Yuza walks autonomously home from work, enters his rented house, gets into bed, falls asleep, and transitions into Stage 1; update `project.godot` so pressing `F5` starts the real game (Intro → Stage 1) instead of the `main.tscn` combat sandbox.
+- **Files changed:**
+  - Created: `scene/intro_map.tscn`, `scene/intro_cutscene.tscn`, `scripts/intro_cutscene.gd`.
+  - Modified: `scripts/player.gd` (added minimal `cutscene_mode: bool = false`, `set_cutscene_mode()`, and `set_cutscene_pose()` without altering `player.tscn` hierarchy/scale or combat behavior), `project.godot` (`run/main_scene="res://scene/intro_cutscene.tscn"`), `docs/REUE_PROJECT_STATUS.md`, `docs/REUE_CHANGELOG.md`.
+- **Summary of implementation:**
+  - `intro_map.tscn` provides two separated top-down areas (outside dusk street + house front with open-door light; inside small rented room with moonlight window, drawer with knife foreshadowing, bed, and tucked-in `SleepingYuzaVisual`) plus 4 `TileMapLayer` nodes + `EditorGuide` for Kinar, locked at `(0, 0)` inside `intro_cutscene.tscn`.
+  - `intro_cutscene.gd` drives the real `Player` instance (`cutscene_mode = true`, `PlayerHUD` hidden, cinematic letterbox bars) smoothly through walking home under a streetlamp, opening the front door, walking inside the room, glancing at the drawer, getting into bed as the room dims and camera zooms softly, displaying `"REue"` in the dark, and entering `res://scene/stage_1.tscn` (skippable anytime via `Esc` or `Space`).
+- **Validation actually performed:** Static verification of `27` scripts and `28` scenes, zero `:=` statements in `intro_cutscene.gd`, verified `project.godot` line 14 (`run/main_scene="res://scene/intro_cutscene.tscn"`), and verified all node paths against `intro_cutscene.tscn`, `intro_map.tscn`, and `player.tscn`. Godot runtime `F5` check pending developer test.
+- **Remaining known issues:** Needs manual `Reload Current Project` + `F5` test in Godot to verify cutscene pacing, walking speed, camera framing, and clean transition into Stage 1 with full player control restored.
+
+## 2026-12-28 — Build Melancholic Title Screen (`title_screen.tscn`) & Set as Main Scene
+- **Goal:** Create a psychological, melancholic Title Screen (`REue`) leading into the Intro Cutscene, with quick Stage Select for testing and a clean controls reference, and set it as `run/main_scene` in `project.godot`.
+- **Files changed:**
+  - Created: `scene/title_screen.tscn`, `scripts/title_screen.gd`.
+  - Modified: `project.godot` (`run/main_scene="res://scene/title_screen.tscn"`), `docs/REUE_PROJECT_STATUS.md`, `docs/REUE_CHANGELOG.md`.
+- **Summary of implementation:**
+  - `title_screen.tscn` + `title_screen.gd` renders a dark atmospheric scene with a softly pulsing ajar glowing doorway, floor light beam, and slow-drifting pixel dust motes (plus a `Background Texture` Inspector slot for future custom menu art).
+  - Provides custom dark-styled buttons: `Mulai` (fade → `intro_cutscene.tscn`), `Pilih Stage` (toggleable via `show_stage_select` export; opens a centered overlay to jump to Intro, Stages 1–5, or Ending), and `Keluar`, along with a quiet bottom controls bar and `MenuMusicPlayer` / `HoverSFXPlayer` / `SelectSFXPlayer` audio slots.
+- **Validation actually performed:** Static verification of `28` scripts and `29` scenes, zero `:=` statements in `title_screen.gd`, and `project.godot` line 14 confirmed as `run/main_scene="res://scene/title_screen.tscn"`. Godot runtime `F5` check pending developer test.
+- **Remaining known issues:** Needs manual `Reload Current Project` + `F5` test in Godot to verify button layout, keyboard/mouse navigation, and transitions into Intro and Stage Select targets.
+
+## 2026-12-28 — Add Post-Boss Illustrated Cutscene System (Stages 1–5) & Upgrade Custom Title Screen Slots
+- **Goal:** Prepare a drop-in post-stage/post-boss illustrated cutscene system (`Slide Images` + `Slide Texts`) across Stages 1–5 per developer's story/mechanic update, expose `slide_captions` on `ending_sequence.gd`, and add custom static/animated background & logo slots to `title_screen.tscn`.
+- **Files changed:**
+  - Created: `scene/story_cutscene_overlay.tscn`, `scripts/story_cutscene_overlay.gd`.
+  - Modified: `scripts/enemy_base.gd` (added `enemy_defeated` signal), `scripts/stage_1.gd`–`scripts/stage_5.gd`, `scene/stage_1.tscn`–`scene/stage_5.tscn` (added `PostBossCutscene` node with 2 pre-configured image slots & starter narrative captions per stage, unlocking exit portal on finish), `scripts/ending_sequence.gd` (exported `slide_captions`), `scripts/title_screen.gd` & `scene/title_screen.tscn` (added `animated_background_frames`, `title_logo_texture`, `show_code_door_effects`, `show_dust_particles`), `docs/REUE_STORY_BIBLE.md`, `docs/REUE_PROJECT_STATUS.md`, `docs/REUE_CHANGELOG.md`.
+- **Summary of implementation:**
+  - `StoryCutsceneOverlay` (`CanvasLayer` layer `60`) freezes `Player` via `set_cutscene_mode(true)`, displays each slide's image (`Slide Images` `Array[Texture2D]`, pre-sized to 2 empty slots per stage) above a clean dark caption box (`Slide Texts` `PackedStringArray`), shows clear Inspector placeholder guidance when an image slot is empty, advances with `[E]` / `Space` / Left Click (or `[Esc]` skip), and unlocks the stage's `ExitPortal` / `GlowingDoorPortal` upon completion.
+  - Stage 1 now locks `ExitPortal` until `Enemies/ToyAirPlaneBoss` is defeated, triggering `PostBossCutscene` before unlocking Stage 2. Stages 2–5 likewise trigger `PostBossCutscene` upon defeating `HermitCrabBoss`, `GiantHandBoss`, `MotherFigure`, and `FatherBoss`.
+  - `TitleScreen` now supports static `Background Texture`, animated `SpriteFrames` (`Animated Background Frames`, auto-fitted to viewport), and custom `Title Logo Texture`.
+- **Validation actually performed:** Static verification of `29` scripts and `30` scenes, zero `:=` statements across all modified/new scripts, verified `PostBossCutscene` present in `stage_1.tscn`–`stage_5.tscn`. Godot runtime `F5`/`F6` playtest pending developer check.
+- **Remaining known issues:** Needs manual `Reload Current Project` and runtime test in Godot after defeating Stage 1/2/3/4/5 bosses to confirm cutscene overlay + portal unlock flow.
+
 ## Documentation policy
 For every future approved code change, append:
 - Date

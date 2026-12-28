@@ -1,0 +1,160 @@
+[gd_scene format=3]
+
+[ext_resource type="TileSet" uid="uid://cbh3y87yvs4rp" path="res://resources/reue_tileset.tres" id="1_tileset"]
+[ext_resource type="Script" uid="uid://d2pwypoh6mfuy" path="res://scripts/editor_guide.gd" id="2_guide"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hall_h"]
+size = Vector2(1984, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hall_v"]
+size = Vector2(64, 1088)
+
+[node name="Stage5Map" type="Node2D"]
+
+[node name="FloorPlaceholder" type="Node2D" parent="."]
+
+[node name="DarkHallFloor" type="ColorRect" parent="FloorPlaceholder"]
+offset_left = 128.0
+offset_top = 128.0
+offset_right = 1984.0
+offset_bottom = 1088.0
+mouse_filter = 2
+color = Color(0.0862745, 0.0823529, 0.0980392, 1)
+
+[node name="HallRunnerCarpet" type="ColorRect" parent="FloorPlaceholder"]
+offset_left = 200.0
+offset_top = 512.0
+offset_right = 1880.0
+offset_bottom = 704.0
+mouse_filter = 2
+color = Color(0.14902, 0.105882, 0.113725, 0.9)
+
+[node name="ArenaCenterMark" type="ColorRect" parent="FloorPlaceholder"]
+offset_left = 860.0
+offset_top = 340.0
+offset_right = 1540.0
+offset_bottom = 876.0
+mouse_filter = 2
+color = Color(0.109804, 0.0980392, 0.113725, 0.72)
+
+[node name="PlaceholderWalls" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="WallTop" type="CollisionShape2D" parent="PlaceholderWalls"]
+position = Vector2(1056, 96)
+shape = SubResource("RectangleShape2D_hall_h")
+
+[node name="WallBottom" type="CollisionShape2D" parent="PlaceholderWalls"]
+position = Vector2(1056, 1120)
+shape = SubResource("RectangleShape2D_hall_h")
+
+[node name="WallLeft" type="CollisionShape2D" parent="PlaceholderWalls"]
+position = Vector2(96, 608)
+shape = SubResource("RectangleShape2D_hall_v")
+
+[node name="WallRight" type="CollisionShape2D" parent="PlaceholderWalls"]
+position = Vector2(2016, 608)
+shape = SubResource("RectangleShape2D_hall_v")
+
+[node name="WallVisuals" type="Node2D" parent="PlaceholderWalls"]
+
+[node name="TopVisual" type="ColorRect" parent="PlaceholderWalls/WallVisuals"]
+offset_left = 64.0
+offset_top = 64.0
+offset_right = 2048.0
+offset_bottom = 128.0
+mouse_filter = 2
+color = Color(0.172549, 0.156863, 0.180392, 1)
+
+[node name="BottomVisual" type="ColorRect" parent="PlaceholderWalls/WallVisuals"]
+offset_left = 64.0
+offset_top = 1088.0
+offset_right = 2048.0
+offset_bottom = 1152.0
+mouse_filter = 2
+color = Color(0.172549, 0.156863, 0.180392, 1)
+
+[node name="LeftVisual" type="ColorRect" parent="PlaceholderWalls/WallVisuals"]
+offset_left = 64.0
+offset_top = 64.0
+offset_right = 128.0
+offset_bottom = 1152.0
+mouse_filter = 2
+color = Color(0.172549, 0.156863, 0.180392, 1)
+
+[node name="RightVisual" type="ColorRect" parent="PlaceholderWalls/WallVisuals"]
+offset_left = 1984.0
+offset_top = 64.0
+offset_right = 2048.0
+offset_bottom = 1152.0
+mouse_filter = 2
+color = Color(0.172549, 0.156863, 0.180392, 1)
+
+[node name="GroundLayer" type="TileMapLayer" parent="."]
+scale = Vector2(4, 4)
+tile_set = ExtResource("1_tileset")
+collision_enabled = false
+
+[node name="DecorLayer" type="TileMapLayer" parent="."]
+scale = Vector2(4, 4)
+tile_set = ExtResource("1_tileset")
+collision_enabled = false
+
+[node name="WallsAndObstaclesLayer" type="TileMapLayer" parent="."]
+scale = Vector2(4, 4)
+tile_set = ExtResource("1_tileset")
+
+[node name="TreesLayer" type="TileMapLayer" parent="."]
+z_index = 10
+scale = Vector2(4, 4)
+tile_set = ExtResource("1_tileset")
+
+[node name="EditorGuide" type="Node2D" parent="."]
+script = ExtResource("2_guide")
+
+[node name="HallBoundsHint" type="ReferenceRect" parent="EditorGuide"]
+offset_left = 128.0
+offset_top = 128.0
+offset_right = 1984.0
+offset_bottom = 1088.0
+mouse_filter = 2
+border_color = Color(0.9, 0.35, 0.35, 0.65)
+border_width = 3.0
+editor_only = true
+
+[node name="PlayerStartHint" type="Label" parent="EditorGuide"]
+offset_left = 200.0
+offset_top = 580.0
+offset_right = 360.0
+offset_bottom = 640.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.45, 0.9, 0.55, 0.85)
+theme_override_font_sizes/font_size = 16
+text = "PLAYER START"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FatherBossHint" type="Label" parent="EditorGuide"]
+offset_left = 1260.0
+offset_top = 580.0
+offset_right = 1500.0
+offset_bottom = 640.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.96, 0.42, 0.38, 0.92)
+theme_override_font_sizes/font_size = 18
+text = "FATHER (FINAL BOSS)"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GlowingDoorHint" type="Label" parent="EditorGuide"]
+offset_left = 1710.0
+offset_top = 580.0
+offset_right = 1960.0
+offset_bottom = 640.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 0.95)
+theme_override_font_sizes/font_size = 16
+text = "PINTU BERSINAR (ENDING)"
+horizontal_alignment = 1
+vertical_alignment = 1
